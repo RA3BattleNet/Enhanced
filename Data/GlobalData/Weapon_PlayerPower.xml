@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset">
+	<Tags />
+	<Includes>
+		<Include type="instance" source="EAPrototypes.xml" />
+	</Includes>
+
+	<WeaponTemplate
+		id="NanoHiveSwarmEffectTrigger"
+		inheritFrom="NanoHiveSwarmEffectTrigger">
+		<Nuggets>
+			<AttributeModifierNugget
+				Radius="99999"
+				AttributeModifierName="AttributeModifier_NanoSwarmHivePathing">
+				<SpecialObjectFilter
+					Rule="ALL"
+					Exclude="STRUCTURE">
+				</SpecialObjectFilter>
+			</AttributeModifierNugget>
+		</Nuggets>
+	</WeaponTemplate>
+
+	<WeaponTemplate
+		id="DebugForzenShortCircuit"
+		AttackRange="5.0"
+		RequiredAntiMask="ANTI_GROUND ANTI_STRUCTURE ANTI_WATER"
+		AcceptableAimDelta="180d"
+		CanFireWhileMoving="true"
+        Flags="NOT_ATTRACTED_BY_MAGNETS"
+		RadiusDamageAffects="ALLIES"
+		ShouldPlayUnderAttackEvaEvent="false">
+		<FiringDuration
+			MinSeconds="1.0s"
+			MaxSeconds="1.0s" />
+		<Nuggets>
+			<SecondaryDamageNugget
+				Amount="-1"
+				Radius="5.0">
+				<SpecialObjectFilter
+					Rule="ANY"
+					Relationship="SAME_PLAYER"
+					Include="STRUCTURE MCV">
+				</SpecialObjectFilter>
+			</SecondaryDamageNugget>
+		</Nuggets>
+	</WeaponTemplate>
+</AssetDeclaration>

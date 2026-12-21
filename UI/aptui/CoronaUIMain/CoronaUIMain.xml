@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<AptAptData id="CoronaUIMain_apt" File="CoronaUIMain.apt" />
+<AptConstData id="CoronaUIMain_const" File="CoronaUIMain.const" />
+<AptDatData id="CoronaUIMain_dat" File="CoronaUIMain.dat" />
+</AssetDeclaration>

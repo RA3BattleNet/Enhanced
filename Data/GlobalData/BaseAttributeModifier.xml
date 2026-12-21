@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset">
+	<Tags />
+	<Includes>
+		<Include type="instance" source="EAPrototypes.xml" />
+	</Includes>
+	<AttributeModifier
+		id="Unit_HeroicCheer"
+		Category="LEVEL"
+		Duration="8s"
+		ModelConditionsSet="EMOTION_CELEBRATING">
+	</AttributeModifier>
+
+	<AttributeModifier
+		id="AttributeModifier_EngineerHealTent"
+		inheritFrom="AttributeModifier_EngineerHealTent"
+		ObjectStatusToSet="NO_BRIBE END_FIRE_STATE">
+		<Modifier Type="RESIST_KNOCKBACK" Value="500%" />
+	</AttributeModifier>
+
+	<AttributeModifier
+		id="AttributeModifier_JapanAntiInfantryInfantryBonzai"
+		inheritFrom="AttributeModifier_JapanAntiInfantryInfantryBonzai"
+		ObjectStatusToSet="WEAPON_UPGRADED_02 CAN_CONTEST_GARRISON END_FIRE_STATE" />
+
+	<AttributeModifier
+		id="AttributeModifier_NanoSwarmHivePathing"
+		Category="NONE"
+		ObjectStatusToSet="EXCEEDED_PATH_NEIGHBOR_COUNT"
+		Duration="0.53s">
+	</AttributeModifier>
+</AssetDeclaration>

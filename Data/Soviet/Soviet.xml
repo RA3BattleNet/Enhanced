@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset">
+	<Includes>
+		<!-- 这些原版文件仍要编入，才能带上 RA 的基类、共享片段或引用变化。 -->
+		<Include type="all" source="DATA:Soviet/Units/SovietCommandoTech1.xml" />
+		<Include type="all" source="DATA:Soviet/Units/SovietEngineer.xml" />
+		<Include type="all" source="DATA:Soviet/Units/SovietScoutInfantry.xml" />
+		<Include type="all" source="DATA:Soviet/Units/SovietAntiInfantryVehicle.xml" />
+		<Include type="all" source="DATA:Soviet/Units/SovietAntiStructureVehicle.xml" />
+		<Include type="all" source="DATA:Soviet/Units/SovietAntiVehicleVehicleTech1.xml" />
+		<Include type="all" source="DATA:Soviet/Units/SovietAntiVehicleVehicleTech2.xml" />
+		<Include type="all" source="DATA:Soviet/Units/SovietAntiVehicleVehicleTech3.xml" />
+		<Include type="all" source="DATA:Soviet/Units/SovietMiner.xml" />
+		<Include type="all" source="DATA:Soviet/Units/SovietScoutVehicle.xml" />
+		<Include type="all" source="DATA:Soviet/Units/SovietAntiGroundAircraft.xml" />
+		<Include type="all" source="DATA:Soviet/Units/SovietBomberAircraft.xml" />
+		<Include type="all" source="DATA:Soviet/Units/SovietFighterAircraft.xml" />
+		<Include type="all" source="DATA:Soviet/Units/Soviet_BombingRun.xml" />
+		<Include type="all" source="DATA:Soviet/Units/SovietSupportBomber.xml" />
+		<Include type="all" source="DATA:Soviet/Units/SovietAntiNavyShipTech1.xml" />
+		<Include type="all" source="DATA:Soviet/Units/SovietAntiNavyShipTech2.xml" />
+		<Include type="all" source="DATA:Soviet/Units/SovietAntiStructureShip.xml" />
+		<Include type="all" source="DATA:Soviet/Units/SovietAntiAirShip.xml" />
+
+		<Include type="all" source="DATA:Soviet/Structures/SovietAirfield.xml" />
+		<Include type="all" source="DATA:Soviet/Structures/SovietBarracks.xml" />
+		<Include type="all" source="DATA:Soviet/Structures/SovietConstructionYard.xml" />
+		<Include type="all" source="DATA:Soviet/Structures/SovietCrane.xml" />
+		<Include type="all" source="DATA:Soviet/Structures/SovietNavalYard.xml" />
+		<Include type="all" source="DATA:Soviet/Structures/SovietPowerPlant.xml" />
+		<Include type="all" source="DATA:Soviet/Structures/SovietPowerPlantAdvanced.xml" />
+		<Include type="all" source="DATA:Soviet/Structures/SovietRefinery.xml" />
+		<Include type="all" source="DATA:Soviet/Structures/SovietSuperWeapon.xml" />
+		<Include type="all" source="DATA:Soviet/Structures/SovietSuperWeaponAdvanced.xml" />
+		<Include type="all" source="DATA:Soviet/Structures/SovietWarFactory.xml" />
+		<Include type="all" source="DATA:Soviet/Structures/SovietBaseDefenseAir.xml" />
+		<Include type="all" source="DATA:Soviet/Structures/SovietBaseDefenseGround.xml" />
+		<Include type="all" source="DATA:Soviet/Structures/SovietOutPost.xml" />
+		<Include type="all" source="DATA:Soviet/Structures/SovietWallPiece.xml" />
+		<Include type="all" source="DATA:Soviet/Structures/SovietWallSegmentPiece.xml" />
+		<Include type="all" source="DATA:Soviet/Structures/SovietBunker.xml" />
+
+		<!-- 单位和建筑的直接修改。 -->
+		<Include type="all" source="Changes.xml" />
+	</Includes>
+</AssetDeclaration>

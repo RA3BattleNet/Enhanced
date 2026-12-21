@@ -1,0 +1,10 @@
+# Byte-exact inputs for the APT resource compiler. DAT and RU may look like text.
+UI/aptui/**/*.apt binary
+UI/aptui/**/*.const binary
+UI/aptui/**/*.dat -text
+UI/aptui/**/*.ru -text
+UI/aptui/**/*.dds binary
+UI/flash/**/*.fla binary
+UI/flash/**/*.swf binary
+UI/flash/**/*.as text eol=crlf
+Additional/Data/aptui/*.version text eol=crlf

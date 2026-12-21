@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xai="uri:ea.com:eala:asset:instance">
+	<Tags />
+	<Includes>
+		<Include type="instance" source="EAPrototypes.xml" />
+	</Includes>
+
+	<!-- 打击者VX 海翼 修复打驱逐舰无伤害 -->
+	<WeaponTemplate
+		id="JapanAntiAirVehicleTech1_LandMissileLauncherWarhead"
+		inheritFrom="JapanAntiAirVehicleTech1_LandMissileLauncherWarhead"
+		RequiredAntiMask="ANTI_AIRBORNE_VEHICLE ANTI_AIRBORNE_INFANTRY ANTI_GROUND ANTI_STRUCTURE ANTI_WATER">
+		<Nuggets xai:joinAction="Replace">
+			<DamageNugget
+				Damage="25"
+				Radius="20.0"
+				DamageType="ROCKET"
+				DamageFXType="JAPAN_MISSILE"
+				DeathType="EXPLODED">
+				<DamageScalarDetails Scalar="0%">
+					<Filter
+						Rule="ALL"
+						StatusBitFlagsExclude="AIRBORNE_TARGET">
+						<ExcludeThing>AlliedAntiNavyShipTech1</ExcludeThing>
+					</Filter>
+				</DamageScalarDetails>
+				<DamageScalarDetails Scalar="0%">
+					<Filter
+						Rule="ANY"
+						Include="STRUCTURE">
+					</Filter>
+				</DamageScalarDetails>
+			</DamageNugget>
+			<SuppressionNugget
+				Radius="20.0"
+				Suppression="2"
+				DurationSeconds="3s" />
+		</Nuggets>
+	</WeaponTemplate>
+	<WeaponTemplate
+		id="JapanAntiAirShipWeaponWarhead"
+		inheritFrom="JapanAntiAirShipWeaponWarhead"
+		RequiredAntiMask="ANTI_AIRBORNE_VEHICLE ANTI_AIRBORNE_INFANTRY ANTI_GROUND ANTI_STRUCTURE ANTI_WATER">
+		<Nuggets xai:joinAction="Replace">
+			<DamageNugget
+				Damage="25"
+				DamageType="ROCKET"
+				DamageFXType="JAPAN_ROCKET"
+				DeathType="EXPLODED">
+				<DamageScalarDetails Scalar="0%">
+					<Filter
+						Rule="ALL"
+						StatusBitFlagsExclude="AIRBORNE_TARGET">
+						<ExcludeThing>AlliedAntiNavyShipTech1</ExcludeThing>
+					</Filter>
+				</DamageScalarDetails>
+				<DamageScalarDetails Scalar="0%">
+					<Filter
+						Rule="ANY"
+						Include="STRUCTURE">
+					</Filter>
+				</DamageScalarDetails>
+			</DamageNugget>
+		</Nuggets>
+	</WeaponTemplate>
+	<!-- 小潜艇 修对桥射速不正确 -->
+	<WeaponTemplate
+		id="JapanNavalScoutShipDummyWeapon"
+		inheritFrom="JapanNavalScoutShipDummyWeapon"
+		ClipSize="1" />
+	<WeaponTemplate
+		id="JapanNavalScoutShipDummyWeaponForBridges"
+		inheritFrom="JapanNavalScoutShipDummyWeapon"
+		RequiredAntiMask="ANTI_STRUCTURE"
+		ForbiddenAntiMask="ANTI_SUBMERGED">
+		<Nuggets>
+			<DamageNugget
+				id="JapanNavalScoutShipDummyWeaponDamageNugget">
+				<SpecialObjectFilter
+					Rule="ANY"
+					Include="BRIDGE_SEGMENT BRIDGE" />
+			</DamageNugget>
+		</Nuggets>
+	</WeaponTemplate>
+</AssetDeclaration>

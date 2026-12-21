@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset">
+	<Includes>
+		<!-- 这些原版文件仍要编入，才能带上 RA 的基类、共享片段或引用变化。 -->
+		<Include type="all" source="DATA:Allied/Units/AlliedAntiInfantryInfantry.xml" />
+		<Include type="all" source="DATA:Allied/Units/AlliedInfiltrationInfantry.xml" />
+		<Include type="all" source="DATA:Allied/Units/AlliedScoutInfantry.xml" />
+		<Include type="all" source="DATA:Allied/Units/AlliedCommandoTech1.xml" />
+		<Include type="all" source="DATA:Allied/Units/AlliedAntiInfantryVehicle.xml" />
+		<Include type="all" source="DATA:Allied/Units/AlliedAntiAirVehicleTech1.xml" />
+		<Include type="all" source="DATA:Allied/Units/AlliedAntiVehicleVehicleTech1.xml" />
+		<Include type="all" source="DATA:Allied/Units/AlliedAntiVehicleVehicleTech3.xml" />
+		<Include type="all" source="DATA:Allied/Units/AlliedSupersonicBomber.xml" />
+		<Include type="all" source="DATA:Allied/Units/AlliedAntiAirShip.xml" />
+		<Include type="all" source="DATA:Allied/Units/AlliedAntiNavalScout.xml" />
+		<Include type="all" source="DATA:Allied/Units/AlliedAntiNavyShipTech1.xml" />
+		<Include type="all" source="DATA:Allied/Units/AlliedAntiStructureShip.xml" />
+
+		<Include type="all" source="DATA:Allied/Structures/AlliedAirfield.xml" />
+		<Include type="all" source="DATA:Allied/Structures/AlliedBarracks.xml" />
+		<Include type="all" source="DATA:Allied/Structures/AlliedBaseDefense.xml" />
+		<Include type="all" source="DATA:Allied/Structures/AlliedBaseDefenseAdvanced.xml" />
+		<Include type="all" source="DATA:Allied/Structures/AlliedConstructionYard.xml" />
+		<Include type="all" source="DATA:Allied/Structures/AlliedNavalYard.xml" />
+		<Include type="all" source="DATA:Allied/Structures/AlliedPowerPlant.xml" />
+		<Include type="all" source="DATA:Allied/Structures/AlliedPowerPlantTurbine.xml" />
+		<Include type="all" source="DATA:Allied/Structures/AlliedRefinery.xml" />
+		<Include type="all" source="DATA:Allied/Structures/AlliedSuperWeapon.xml" />
+		<Include type="all" source="DATA:Allied/Structures/AlliedSuperWeaponAdvanced.xml" />
+		<Include type="all" source="DATA:Allied/Structures/AlliedOutPost.xml" />
+		<Include type="all" source="DATA:Allied/Structures/AlliedWallPiece.xml" />
+		<Include type="all" source="DATA:Allied/Structures/AlliedWallSegmentPiece.xml" />
+
+		<Include type="all" source="DATA:Allied/Props/AlliedSatelliteSweepShroudRevealer.xml" />
+
+		<!-- 单位和建筑的直接修改。 -->
+		<Include type="all" source="Changes.xml" />
+	</Includes>
+</AssetDeclaration>

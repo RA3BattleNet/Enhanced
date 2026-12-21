@@ -1,0 +1,88 @@
+{
+    // 沿用 RA3E 的设置时，保留这份文件和 Data/enhancer/config.json。配套 DLL 由客户端提供。
+    // 只调整最低兼容版本时，改 defines 里的 REQUIRED_CORONA_LAUNCHER_VERSION，重新打包即可。不要在这里填写客户端上报值。
+    // 本文件允许双斜线注释。模组不提供 luaPluginData，省略的键可能沿用客户端设置。
+    // EventName 以 LuaNugget_ 开头时走增强回调，Lua 函数名须与完整事件名一致。
+    "enhancedLuaNuggetEventPrefix": "LuaNugget_",
+    // 向脚本和界面提供的常量。实际兼容版本由启动端另行上报。
+    "defines": {
+        // 主菜单所需的最低日冕 DLL 兼容版本。与 Desktop、内容包及 DLL 文件版本分别管理。
+        "REQUIRED_CORONA_LAUNCHER_VERSION": "3.12.9701",
+        // defines 中的值可作为 Lua 全局变量使用。地图脚本可用 RA3E_VERSION == "1.0" 判断版本。
+        // 制作其他模组时请改用自己的标识符，例如 MYMOD_VERSION。
+        "RA3E_VERSION": "1.0"
+    },
+    // 为地图脚本建立独立 Lua 环境，与对象脚本隔离全局变量。
+    "isolatedLuaStateForMapScript": true,
+    // 启用独立环境后，在地图 Lua 报错时附上地编脚本上下文。
+    "isolatedLuaStateWithDetailedContext": true,
+    // 启用 OnSaveGame 与 SavedGameDataTable，供自定义数据存读档使用。
+    "enableCustomSaveGameSupport": true,
+    // 玩家存在但无脚本名时返回空串。对象或玩家无效仍需处理 nil。
+    "fixObjectPlayerScriptNameReturnNil": true,
+    // ObjectHasUpgrade 检查对象升级。PLAYER 升级还会检查所属玩家。请传有效模板，命中返回 1，未命中返回 nil。
+    "fixObjectHasUpgrade": true,
+    // 可选的性能面板。
+    // "performanceStatisticsApt": { "apt": "PerformanceStatistics.swf", "depth": 567 },
+    // 保留 ra3EngineFixer 对象。下列布尔值配置引擎修复，具体支持取决于 DLL 和游戏版本。
+    "ra3EngineFixer": {
+        // 减少容器、驻军与子对象定位对客户端绘制状态的依赖。另见 fixDesync2。
+        "fixContainDesync": true,
+        // 让支持 CLIFF 的 Locomotor 的单位能正常在悬崖上移动。
+        "debugFixCliff": true,
+        // 曾被附着的单位攻击附着在其他单位上的目标（如爆裂机器人）时，避免将未找到的目标误判为附着在自身。
+        "fixAttachedUnitAttackCheck": true,
+        // 载体被毁时逐个通知附着者，避免磁雷、信标等移除时漏掉后续的赏金标记。
+        "fixAttachListOnObjectDie": true,
+        // 使用新版 Lua 对象表获取逻辑。以表为键的脚本应验证多次查询的一致性。
+        "useNewGetTableLogic": true,
+        // 修正飞机进入机场时的高度检查，避免新造的飞机无法点选水上机场降落。
+        "fixAircraftsBuiltByWaterAirFieldCannotPark": true,
+        // 自定义模板设 RequiresAllTriggers=true 时，具备所有指定升级即可，允许额外升级。
+        "fixUpgradeRequiresAllTriggers": true,
+        // 多套附着规则时，AttachNugget 优先按 AttachModuleId 匹配 AttachUpdate，匹配不到再回退到首个可用模块。
+        "fixAttachNuggetGetAttachUpdate": true,
+        // 供一个对象配置多份 AttachUpdate 时使用。多个单位附着在同一载体上是另一种情况。
+        "supportMultipleAttachUpdates": true,
+        // 修正 Lua 调用地编动作、条件时对对象、位置及枚举等参数的处理。
+        "fixLuaWorldBuilderScriptApiArguments": true,
+        // 隔离多个 DamageNugget 的跳过目标状态，避免后续伤害段漏算。
+        "fixDamageNuggetsSkipTarget": true,
+        // 修正强制攻击地面时计算散布中心所用的坐标。
+        "fixForceFireScatterCoordinates": true,
+        // 避免回收、拆除脚手架等操作被错误计入协议威胁度。
+        "preventThreatLevelCheats": true,
+        // 修正游戏 Lua 虚拟机中 not 指令的求值。
+        "fixLuaVirtualMachineNotInstruction": true,
+        // 优化粒子系统管理器的链表插入。
+        "optimizeFxParticleSystemManager": true,
+        // 护盾拦截弹体时，用护盾所属单位匹配武器的 DamageScalarDetails，避免目标缺失时套用错误的倍率。
+        "fixShieldSphereDamageScalarDetails": true,
+        // 重复登记碰撞对象前先移除旧记录。可用单位受超时空裂缝影响时读档来复测。
+        "fixCollisionManagerReinitialization": true,
+        // 读取存档时先清理吸入、抛出模块已初始化的列表，可用真空内爆弹生效中的存档复测。
+        "fixGatherEjectUpdateXferVector": true,
+        // 多选同型单位时，命令栏一致就显示当前命令栏。可比较盟军指挥中心取得高级许可前后的按钮。
+        "fixSameTypeUnitMultiSelectionCommandSet": true,
+        // 采矿失败后重试目标，避免矿车直接放弃采矿。
+        "fixHarvesterState": true,
+        // 保留原版规则。被缩小的单位撞上建筑时会自毁，改为 true 可取消这一判定。
+        "disableShrunkUnitSuicideWhenCollideStructure": false,
+        // 判断是否停火前，清理过期或弹体已失效的预计伤害。发射者阵亡时仍在飞行的导弹继续计入。
+        "fixVirtualDamage": true,
+        // 目标有点防御纳米机器人等伤害吸收者时也登记预计伤害，让部队可以分配火力。
+        "fixVirtualDamageWithDamageAbsorbers": true,
+        // 在 ObjectDescription 中隐藏玩家真实名称
+        "hidePlayerRealNameInObjectDescription": true,
+        // 限造计数排除 UNPACKING 且 BuildTime=0 的对象，避免脚手架和队列重复计算。限造 1 也检查，不改上限值。
+        "fixBuildLimit": true,
+        // 启用更多的容器相关的不同步 BUG 修复，建议与 fixContainDesync 一起启用。
+        "fixDesync2": true,
+        // 回放本地玩家切换修复仍待验证。RA3E 未指定，以下为配置示例。
+        // "fixReplaySetLocalPlayerDesync": true,
+        // 处理护盾查询时弹体或导弹缺少路径点的情况，并排除带 NO_DETONATE 的贝塞尔模块。
+        "fixShieldSphereProjectileDesync": true
+    },
+    // 请求加载 EnhancerCorona。客户端按上报的兼容版本提供配套 DLL。模组用 Data/enhancer/config.json 配置功能。
+    "loadEnhancerCorona": true
+}

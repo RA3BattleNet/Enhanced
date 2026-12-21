@@ -1,0 +1,868 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset">
+	
+	<Tags />
+	<Includes>
+		<Include
+			type="all"
+			source="DATA:GlobalData/GlobalDefines.xml" />
+	</Includes>
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_Area_ARMOR_Down"
+			Category="NONE"
+			Duration="2s">
+		<Modifier Type="ARMOR" Value="70%"/>
+	</AttributeModifier>
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_Area_Damage_Up"
+			Category="NONE"
+			Duration="2s">
+		<Modifier Type="DAMAGE_MULT" Value="150%"/>
+	</AttributeModifier>
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_Area_FireSpeed_Up"
+			Category="NONE"
+			Duration="2s">
+		<Modifier Type="RATE_OF_FIRE" Value="150%"/>
+	</AttributeModifier>
+
+<!--	region Map Attr-->
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_ARMOR_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="ARMOR" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_ARMOR_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="ARMOR" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_DAMAGE_ADD_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="DAMAGE_ADD" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_DAMAGE_ADD_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="DAMAGE_ADD" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_DAMAGE_MULT_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="DAMAGE_MULT" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_DAMAGE_MULT_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="DAMAGE_MULT" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_RESIST_FEAR_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="RESIST_FEAR" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_RESIST_FEAR_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="RESIST_FEAR" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_RESIST_TERROR_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="RESIST_TERROR" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_RESIST_TERROR_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="RESIST_TERROR" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_EXPERIENCE_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="EXPERIENCE" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_EXPERIENCE_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="EXPERIENCE" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_RANGE_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="RANGE" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_RANGE_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="RANGE" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_SPEED_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="SPEED" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_SPEED_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="SPEED" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_CRUSH_DECELERATE_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="CRUSH_DECELERATE" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_CRUSH_DECELERATE_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="CRUSH_DECELERATE" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_RESIST_KNOCKBACK_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="RESIST_KNOCKBACK" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_RESIST_KNOCKBACK_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="RESIST_KNOCKBACK" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_SPELL_DAMAGE_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="SPELL_DAMAGE" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_SPELL_DAMAGE_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="SPELL_DAMAGE" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_RECHARGE_TIME_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="RECHARGE_TIME" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_RECHARGE_TIME_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="RECHARGE_TIME" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_PRODUCTION_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="PRODUCTION" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_PRODUCTION_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="PRODUCTION" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_PRODUCTION_COST_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="PRODUCTION_COST" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_PRODUCTION_COST_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="PRODUCTION_COST" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_HEALTH_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="HEALTH" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_HEALTH_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="HEALTH" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_HEALTH_MULT_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="HEALTH_MULT" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_HEALTH_MULT_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="HEALTH_MULT" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_VISION_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="VISION" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_VISION_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="VISION" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_BOUNTY_PERCENTAGE_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="BOUNTY_PERCENTAGE" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_BOUNTY_PERCENTAGE_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="BOUNTY_PERCENTAGE" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_MIN_CRUSH_VELOCITY_PERCENTAGE_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="MIN_CRUSH_VELOCITY_PERCENTAGE" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_MIN_CRUSH_VELOCITY_PERCENTAGE_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="MIN_CRUSH_VELOCITY_PERCENTAGE" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_AUTO_HEAL_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="AUTO_HEAL" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_AUTO_HEAL_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="AUTO_HEAL" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_SHROUD_CLEARING_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="SHROUD_CLEARING" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_SHROUD_CLEARING_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="SHROUD_CLEARING" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_RATE_OF_FIRE_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="RATE_OF_FIRE" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_RATE_OF_FIRE_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="RATE_OF_FIRE" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_DAMAGE_STRUCTURE_BOUNTY_ADD_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="DAMAGE_STRUCTURE_BOUNTY_ADD" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_DAMAGE_STRUCTURE_BOUNTY_ADD_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="DAMAGE_STRUCTURE_BOUNTY_ADD" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_CRUSHER_LEVEL_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="CRUSHER_LEVEL" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_CRUSHER_LEVEL_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="CRUSHER_LEVEL" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_COMMAND_POINT_BONUS_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="COMMAND_POINT_BONUS" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_COMMAND_POINT_BONUS_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="COMMAND_POINT_BONUS" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_CRUSHABLE_LEVEL_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="CRUSHABLE_LEVEL" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_CRUSHABLE_LEVEL_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="CRUSHABLE_LEVEL" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_CRUSHED_DECELERATE_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="CRUSHED_DECELERATE" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_CRUSHED_DECELERATE_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="CRUSHED_DECELERATE" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_INVULNERABLE_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="INVULNERABLE" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_INVULNERABLE_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="INVULNERABLE" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_SUPPRESSABILITY_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="SUPPRESSABILITY" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_SUPPRESSABILITY_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="SUPPRESSABILITY" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_RESIST_EMP_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="RESIST_EMP" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_RESIST_EMP_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="RESIST_EMP" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_POWER_BOOST_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="POWER_BOOST" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_POWER_BOOST_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="POWER_BOOST" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_AREA_OF_EFFECT_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="AREA_OF_EFFECT" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_AREA_OF_EFFECT_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="AREA_OF_EFFECT" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_COLLISION_GEOMETRY_SIZE_MULT_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="COLLISION_GEOMETRY_SIZE_MULT" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_COLLISION_GEOMETRY_SIZE_MULT_Down"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="COLLISION_GEOMETRY_SIZE_MULT" Value="90%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+			id="AttributeModifier_MAP_BROADCAST_RANGE_Up"
+			Duration="20s"
+			StackingLimit="999">
+		<Modifier Type="BROADCAST_RANGE" Value="110%"/>
+	</AttributeModifier>
+
+
+	<AttributeModifier
+		id="AttributeModifier_MAP_BROADCAST_RANGE_Down"
+		Duration="20s"
+		StackingLimit="999">
+		<Modifier Type="BROADCAST_RANGE" Value="90%"/>
+	</AttributeModifier>
+	
+	<AttributeModifier
+			id="AttributeMod_MAP_ObjectsFrozen"
+			Category="BUFF"
+			Duration="0.5s"
+			Shader="ShaderOverride_ObjectsFrozen"
+			StackingLimit="1">
+	</AttributeModifier>
+
+	<AttributeModifier
+			id="AttributeMod_MAP_FormationPreview"
+			Category="BUFF"
+			Duration="0.5s"
+			Shader="ShaderOverride_FormationPreview"
+			StackingLimit="1">
+	</AttributeModifier>
+
+	<AttributeModifier
+			id="AttributeMod_MAP_ObjectsIronCurtain"
+			Category="BUFF"
+			Duration="0.5s"
+			Shader="ShaderOverride_ObjectsIronCurtain"
+			StackingLimit="1">
+	</AttributeModifier>
+
+	<AttributeModifier
+			id="AttributeMod_MAP_ObjectsTeslaSingularity"
+			Category="BUFF"
+			Duration="0.5s"
+			Shader="ShaderOverride_ObjectsTeslaSingularity"
+			StackingLimit="1">
+	</AttributeModifier>
+
+	<AttributeModifier
+			id="AttributeMod_MAP_BuildPlacementCursor"
+			Category="BUFF"
+			Duration="0.5s"
+			Shader="ShaderOverride_BuildPlacementCursor"
+			StackingLimit="1">
+	</AttributeModifier>
+	
+	<!-- LUA -->
+	<AttributeModifier
+		id="AttributeMod_GenericSpeedSet10"
+		Category="BUFF"
+		Duration="0s"
+		RemoveWhenDisabledByTypes="HELD"
+		StackingLimit="99">
+		<Modifier Type="SPEED" Value="10%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeMod_GenericSpeedSet50"
+		Category="BUFF"
+		Duration="0s"
+		RemoveWhenDisabledByTypes="HELD"
+		StackingLimit="99">
+		<Modifier Type="SPEED" Value="50%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeMod_GenericSpeedSet150"
+		Category="BUFF"
+		Duration="0s"
+		RemoveWhenDisabledByTypes="HELD"
+		StackingLimit="99">
+		<Modifier Type="SPEED" Value="150%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeMod_GenericSpeedSet200"
+		Category="BUFF"
+		Duration="0s"
+		RemoveWhenDisabledByTypes="HELD"
+		StackingLimit="99">
+		<Modifier Type="SPEED" Value="200%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeMod_GenericSpeedSet400"
+		Category="BUFF"
+		Duration="0s"
+		RemoveWhenDisabledByTypes="HELD"
+		StackingLimit="99">
+		<Modifier Type="SPEED" Value="400%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeMod_GenericSpeedSet1000"
+		Category="BUFF"
+		Duration="0s"
+		RemoveWhenDisabledByTypes="HELD"
+		StackingLimit="99">
+		<Modifier Type="SPEED" Value="1000%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeMod_GenericSpeedSet"
+		Category="BUFF"
+		Duration="0s"
+		RemoveWhenDisabledByTypes="HELD"
+		StackingLimit="99">
+		<Modifier Type="SPEED" Value="105%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeMod_GenericSpeedSet2"
+		Category="BUFF"
+		Duration="0s"
+		RemoveWhenDisabledByTypes="HELD"
+		StackingLimit="99">
+		<Modifier Type="SPEED" Value="95%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeMod_ChronoRiftEffect"
+		Category="BUFF"
+		Duration="0.5s"
+		EndFX="FX_ChronoRiftHit"
+		Shader="ShaderOverride_ObjectsChronoRift"
+		RemoveWhenDisabledByTypes="HELD"
+		StackingLimit="1">
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeMod_ChronoRiftEffect_NoFX"
+		Category="BUFF"
+		Duration="0.5s"
+		Shader="ShaderOverride_ObjectsChronoRift"
+		RemoveWhenDisabledByTypes="HELD"
+		StackingLimit="1">
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeMod_ChronoRiftEffect_Contained"
+		Category="BUFF"
+		Duration="0.5s"
+		Shader="ShaderOverride_ObjectsChronoRift"
+		ObjectStatusToSet="UNATTACKABLE USER_PARALYZED NO_ATTACK"
+		StackingLimit="1">
+	</AttributeModifier>
+	
+	<!--箱子BUFF-->
+	<AttributeModifier
+		id="AttributeModifier_BoxIronCurtain"
+		ObjectStatusToSet="NO_BRIBE UNDER_IRON_CURTAIN"
+    ModelConditionsSet="IRONCURTAIN"
+    Shader="ShaderOverride_ObjectsIronCurtain"
+		Duration="20s">
+		<Modifier Type="INVULNERABLE" Value="100%"/>
+		<Modifier Type="RESIST_EMP" Value="100%" />
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxDamageMultUp"
+		Duration="20s">
+		<Modifier Type="DAMAGE_MULT" Value="125%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxDamageMultDown"
+		Duration="20s">
+		<Modifier Type="DAMAGE_MULT" Value="75%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxRateOfFireUp"
+		Duration="20s">
+		<Modifier Type="RATE_OF_FIRE" Value="125%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxRateOfFireDown"
+		Duration="20s">
+		<Modifier Type="RATE_OF_FIRE" Value="75%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxSpeedUp"
+		Duration="20s">
+		<Modifier Type="SPEED" Value="125%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxSpeedDown"
+		Duration="20s">
+		<Modifier Type="SPEED" Value="75%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxRangeUp"
+		Duration="20s">
+		<Modifier Type="RANGE" Value="125%"/>
+		<Modifier Type="VISION" Value="125%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxRangeDown"
+		Duration="20s">
+		<Modifier Type="RANGE" Value="75%"/>
+		<Modifier Type="VISION" Value="75%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxArmorUp"
+		Duration="20s">
+		<Modifier Type="ARMOR" Value="75%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxArmorDown"
+		Duration="20s">
+		<Modifier Type="ARMOR" Value="125%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxCantMove"
+		Duration="20s"
+		ObjectStatusToSet="IMMOBILE">
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxCantAttack"
+		Duration="20s"
+		ObjectStatusToSet="NO_ATTACK">
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxRechargeTimeUp"
+		Duration="20s">
+		<Modifier Type="RECHARGE_TIME" Value="75%" />
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxRechargeTimeDown"
+		Duration="20s">
+		<Modifier Type="RECHARGE_TIME" Value="125%" />
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeMod_BoxAreaOfEffectUp"
+		Duration="20s">
+		<Modifier Type="AREA_OF_EFFECT" Value="125%" />
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeMod_BoxAreaOfEffectDown"
+		Duration="20s">
+		<Modifier Type="AREA_OF_EFFECT" Value="75%" />
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxHealSuperUp"
+		Duration="10s">
+		<Modifier Type="HEALTH_MULT" Value="200%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxHealSuperDown"
+		Duration="10s">
+		<Modifier Type="HEALTH_MULT" Value="25%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxAttackSuperUp"
+		Duration="10s">
+		<Modifier Type="DAMAGE_MULT" Value="200%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxAttackSuperDown"
+		Duration="10s">
+		<Modifier Type="DAMAGE_MULT" Value="25%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxNoSpecialAbility"
+		Duration="20s"
+		ObjectStatusToSet="NO_SPECIAL_ABILITY">
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxEmotionDissident"
+		Duration="20s"
+		ModelConditionsSet="EMOTION_DISSIDENT">
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxRangeSuperUp"
+		Duration="10s">
+		<Modifier Type="RANGE" Value="200%"/>
+		<Modifier Type="VISION" Value="200%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxRangeSuperDown"
+		Duration="10s">
+		<Modifier Type="RANGE" Value="25%"/>
+		<Modifier Type="VISION" Value="25%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxSpeedSuperUp"
+		Duration="10s">
+		<Modifier Type="SPEED" Value="200%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxSpeedSuperDown"
+		Duration="10s">
+		<Modifier Type="SPEED" Value="25%"/>
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_BoxShroudRevealToAll"
+		Duration="20s"
+		ObjectStatusToSet="SHROUD_REVEAL_TO_ALL">
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_DeflectIncomingFireBox"
+		Duration="20s"
+		ObjectStatusToSet="DEFLECT_INCOMING_FIRE">
+	</AttributeModifier>
+	<AttributeModifier
+		id="AttributeModifier_InaudibleBox"
+		Category="NONE"
+		Duration="20s"
+		ObjectStatusToSet="INAUDIBLE">
+	</AttributeModifier>
+</AssetDeclaration>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset">
+	<Includes>
+		<Include type="instance" source="EAPrototypes.xml" />
+	</Includes>
+
+	<!-- aka Psionic Decimator -->
+	<SpecialPowerTemplate
+		id="SpecialPowerTelekineticProjectorDevice"
+		inheritFrom="SpecialPowerTelekineticProjectorDevice"
+		Flags="-SHARED_SYNC" />
+
+	<SpecialPowerTemplate
+		id="SpecialPowerNanoSwarmHive"
+		inheritFrom="SpecialPowerNanoSwarmHive"
+		Flags="-SHARED_SYNC" />
+</AssetDeclaration>

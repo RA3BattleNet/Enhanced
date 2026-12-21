@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xi="http://www.w3.org/2001/XInclude">
+	<Includes>
+		<Include type="all" source="DATA:GlobalData/GlobalDefines.xml" />
+	</Includes>
+
+	<!-- 仅引用本模组需要继承的原版模板，避免把整份 SDK 全局表编入 Mod。 -->
+	<xi:include href="DATA:GlobalData/Weapon.xml" xpointer="xpointer(/*/*[@id='ScatterableWeapon'])" />
+	<xi:include href="DATA:GlobalData/Weapon.xml" xpointer="xpointer(/*/*[@id='AlliedAntiGroundAircraftMissilePodWeapon'])" />
+	<xi:include href="DATA:GlobalData/Weapon.xml" xpointer="xpointer(/*/*[@id='AlliedAntiStructureAttackDrones'])" />
+	<xi:include href="DATA:GlobalData/Weapon.xml" xpointer="xpointer(/*/*[@id='AlliedInfiltrationInfantryDisguiser'])" />
+	<xi:include href="DATA:GlobalData/Weapon.xml" xpointer="xpointer(/*/*[@id='AlliedBomberAircraftBombWeapon'])" />
+	<xi:include href="DATA:GlobalData/Weapon.xml" xpointer="xpointer(/*/*[@id='AlliedScoutInfantryBark'])" />
+	<xi:include href="DATA:GlobalData/Weapon.xml" xpointer="xpointer(/*/*[@id='AAAVT1_RoarWeapon'])" />
+	<xi:include href="DATA:GlobalData/Weapon.xml" xpointer="xpointer(/*/*[@id='AlliedAntiAirVehicleTech1MissileLauncherWarhead'])" />
+	<xi:include href="DATA:GlobalData/Weapon.xml" xpointer="xpointer(/*/*[@id='JapanAntiAirVehicleTech1_LandMissileLauncherWarhead'])" />
+	<xi:include href="DATA:GlobalData/Weapon.xml" xpointer="xpointer(/*/*[@id='JapanAntiAirShipWeaponWarhead'])" />
+	<xi:include href="DATA:GlobalData/Weapon.xml" xpointer="xpointer(/*/*[@id='JapanNavalScoutShipDummyWeapon'])" />
+	<xi:include href="DATA:GlobalData/Weapon.xml" xpointer="xpointer(/*/*[@id='NanoHiveSwarmEffectTrigger'])" />
+	<xi:include href="DATA:GlobalData/Weapon.xml" xpointer="xpointer(/*/*[@id='SovietFighterAircraftFlakMissile'])" />
+	<xi:include href="DATA:GlobalData/Weapon.xml" xpointer="xpointer(/*/*[@id='SovietFighterAircraftFlakMissileWarhead'])" />
+	<xi:include href="DATA:GlobalData/Weapon.xml" xpointer="xpointer(/*/*[@id='SovietScoutInfantryRoar'])" />
+
+	<xi:include href="DATA:GlobalData/AttributeModifier.xml" xpointer="xpointer(/*/*[@id='AttributeModifier_EngineerHealTent'])" />
+	<xi:include href="DATA:GlobalData/AttributeModifier.xml" xpointer="xpointer(/*/*[@id='AttributeModifier_JapanAntiInfantryInfantryBonzai'])" />
+
+	<xi:include href="DATA:GlobalData/SpecialPowerTemplates.xml" xpointer="xpointer(/*/*[@id='SpecialPowerTelekineticProjectorDevice'])" />
+	<xi:include href="DATA:GlobalData/SpecialPowerTemplates.xml" xpointer="xpointer(/*/*[@id='SpecialPowerNanoSwarmHive'])" />
+
+</AssetDeclaration>

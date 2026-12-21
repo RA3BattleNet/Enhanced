@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<Tags />
+	<Includes>
+		<Include
+			type="all"
+			source="DATA:GlobalData/GlobalDefines.xml" />
+	</Includes>
+	<!-- 地图和对象脚本可用的事件触发器。 -->
+	<WeaponTemplate
+		id="LUAEventTrigger"
+		ClipSize="1"
+		AutoReloadsClip="NONE"
+		RadiusDamageAffects="SELF"
+		AttackRange="10000"
+		Flags="NOT_ATTRACTED_BY_MAGNETS"
+		RequiredAntiMask="ANTI_GROUND ANTI_STRUCTURE ANTI_WATER ANTI_SUBMERGED ANTI_AIRBORNE_VEHICLE ANTI_AIRBORNE_INFANTRY ANTI_PARACHUTE">
+		<Nuggets>
+			<LuaEventNugget
+				EventName="OnGenericEvent"
+				SendToAllies="true"/>
+		</Nuggets>
+	</WeaponTemplate>
+	<!-- 下面的模板供地图或模组按 ID 使用。 -->
+	<WeaponTemplate
+		id="DummyWeaponWarhead_ALL"
+		Flags="NOT_ATTRACTED_BY_MAGNETS"
+		RequiredAntiMask="ANTI_GROUND ANTI_STRUCTURE ANTI_WATER ANTI_SUBMERGED ANTI_AIRBORNE_VEHICLE ANTI_AIRBORNE_INFANTRY ANTI_PARACHUTE ANTI_PROJECTILE ANTI_SMALL_MISSILE ANTI_BALLISTIC_MISSILE ANTI_MINE"/>
+	<WeaponTemplate
+		id="DummyWeaponWarhead_ALL_IncludeAllies"
+		RadiusDamageAffects="ALLIES ENEMIES NEUTRALS"
+		Flags="NOT_ATTRACTED_BY_MAGNETS"
+		RequiredAntiMask="ANTI_GROUND ANTI_STRUCTURE ANTI_WATER ANTI_SUBMERGED ANTI_AIRBORNE_VEHICLE ANTI_AIRBORNE_INFANTRY ANTI_PARACHUTE ANTI_PROJECTILE ANTI_SMALL_MISSILE ANTI_BALLISTIC_MISSILE ANTI_MINE"/>
+    <WeaponTemplate
+		id="DummyWeaponWarheadAntiAir"
+        Flags="NOT_ATTRACTED_BY_MAGNETS"
+		RequiredAntiMask="ANTI_AIRBORNE_INFANTRY ANTI_AIRBORNE_VEHICLE"/>
+	<WeaponTemplate
+		id="DummyWeaponWarheadAntiAirMissile"
+		Flags="NOT_ATTRACTED_BY_MAGNETS"
+		RequiredAntiMask="ANTI_AIRBORNE_VEHICLE ANTI_AIRBORNE_INFANTRY ANTI_PARACHUTE ANTI_PROJECTILE ANTI_SMALL_MISSILE ANTI_BALLISTIC_MISSILE ANTI_MINE"/>
+
+	<WeaponTemplate
+		id="DummyWeaponWarhead_Dual"
+		Flags="NOT_ATTRACTED_BY_MAGNETS"
+		RequiredAntiMask="ANTI_GROUND ANTI_STRUCTURE ANTI_WATER ANTI_AIRBORNE_INFANTRY ANTI_AIRBORNE_VEHICLE"/>
+	<!--自杀武器-->
+	<WeaponTemplate
+		id="GeneralSuicideWeapon"
+		RadiusDamageAffects="ENEMIES NEUTRALS ALLIES SELF"
+		RequiredAntiMask="ANTI_GROUND ANTI_STRUCTURE ANTI_WATER ANTI_AIRBORNE_VEHICLE"
+		Flags="NOT_ATTRACTED_BY_MAGNETS"
+		PreAttackFX="FX_None">
+		<Nuggets>
+			<DamageNugget
+				Radius="0"
+				OnlyKillOwnerWhenTriggered="true"
+				DamageType="UNRESISTABLE"
+				DamageFXType="JAPAN_CANNON"
+				DeathType="SUICIDED" />
+		</Nuggets>
+	</WeaponTemplate>
+</AssetDeclaration>

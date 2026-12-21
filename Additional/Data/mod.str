@@ -1,0 +1,127 @@
+RULE:Enhance
+    "Extras"
+END
+
+RULE:Enhance?chinese_s
+    "扩展"
+END
+
+RULE:Enhance?chinese_t
+    "擴充"
+END
+
+RULE:Enhance_LAN_Warning
+    "Some options may not work in LAN games."
+END
+
+RULE:Enhance_LAN_Warning?chinese_s
+    "部分扩展选项在局域网对战中可能无法生效。"
+END
+
+RULE:Enhance_LAN_Warning?chinese_t
+    "部分擴充選項在區域網路對戰中可能無法生效。"
+END
+
+RULE:DisableSuperWeapon
+    "No superweapons"
+END
+
+RULE:DisableSuperWeapon?chinese_s
+    "禁用超级武器"
+END
+
+RULE:DisableSuperWeapon?chinese_t
+    "停用超級武器"
+END
+
+RULE:CheatMultiplier
+    "Player income"
+END
+
+RULE:CheatMultiplier?chinese_s
+    "玩家收入倍率"
+END
+
+RULE:CheatMultiplier?chinese_t
+    "玩家收入倍率"
+END
+
+RULE:AICheatMultiplier
+    "AI income"
+END
+
+RULE:AICheatMultiplier?chinese_s
+    "AI 收入倍率"
+END
+
+RULE:AICheatMultiplier?chinese_t
+    "AI 收入倍率"
+END
+
+RULE:CM_05
+    "0.5x"
+END
+
+RULE:CM_0_75
+    "0.75x"
+END
+
+RULE:CM_1
+    "1x"
+END
+
+RULE:CM_1_5
+    "1.5x"
+END
+
+RULE:CM_2
+    "2x"
+END
+
+RULE:CM_3
+    "3x"
+END
+
+RULE:CM_4
+    "4x"
+END
+
+RULE:AI_CM_1
+    "Default"
+END
+
+RULE:AI_CM_1?chinese_s
+    "不指定"
+END
+
+RULE:AI_CM_1?chinese_t
+    "不指定"
+END
+
+RULE:AI_CM_2
+    "2x"
+END
+
+RULE:AI_CM_3
+    "3x"
+END
+
+RULE:AI_CM_4
+    "4x"
+END
+
+RULE:AI_CM_5
+    "5x"
+END
+
+APTINGAME:LUAERRORDESC
+    "Lua error. Click to hide."
+END
+
+APTINGAME:LUAERRORDESC?chinese_s
+    "Lua 脚本出错，点击隐藏。"
+END
+
+APTINGAME:LUAERRORDESC?chinese_t
+    "Lua 指令碼發生錯誤，按一下即可隱藏。"
+END

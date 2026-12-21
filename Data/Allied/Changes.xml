@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xai="uri:ea.com:eala:asset:instance" xmlns:xi="http://www.w3.org/2001/XInclude">
+	<Includes>
+		<Include type="all" source="DATA:GlobalData/GlobalDefines.xml" />
+		<Include type="instance" source="DATA:Allied/Structures/AlliedTechStructure.xml" />
+		<Include type="instance" source="DATA:Allied/Structures/AlliedWarFactory.xml" />
+		<Include type="instance" source="DATA:Allied/Units/AlliedAntiGroundAircraft.xml" />
+		<Include type="instance" source="DATA:Allied/Units/AlliedAntiStructureVehicle.xml" />
+		<Include type="instance" source="DATA:Allied/Units/AlliedAntiVehicleInfantry.xml" />
+		<Include type="instance" source="DATA:Allied/Units/AlliedAttackDrone.xml" />
+		<Include type="instance" source="DATA:Allied/Units/AlliedBomberAircraft.xml" />
+		<Include type="instance" source="DATA:Allied/Units/AlliedEngineer.xml" />
+		<Include type="instance" source="DATA:Allied/Units/AlliedFighterAircraft.xml" />
+		<Include type="instance" source="DATA:Allied/Units/AlliedMCV.xml" />
+		<Include type="instance" source="DATA:Allied/Units/AlliedMiner.xml" />
+		<Include type="instance" source="DATA:Allied/Units/AlliedSupportAircraft.xml" />
+	</Includes>
+
+	<!-- 科技中心和战车工厂只替换指定状态的模型。按原顺序接回其余状态。 -->
+	<GameObject id="AlliedTechStructure" inheritFrom="AlliedTechStructure">
+		<Draws>
+			<ScriptedModelDraw
+				id="ModuleTag_Draw"
+				xai:joinAction="Replace" xai:insertPosition="Top"
+				OkToChangeModelColor="true"
+				ExtraPublicBone="BONE_CONTACT_POINT_01 BONE_CONTACT_POINT_02 BONE_CONTACT_POINT_03 BONE_CONTACT_POINT_04 BONE_CONTACT_POINT_05 BONE_CONTACT_POINT_06 BONE_CONTACT_POINT_07 BONE_CONTACT_POINT_08 BONE_CONTACT_POINT_ABTechLab_A1 BONE_CONTACT_POINT_ABTechLab_A2 BONE_CONTACT_POINT_ABTechLab_A3">
+				<xi:include href="DATA:Allied/Structures/AlliedTechStructure.xml"
+					xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw']/a:ModelConditionState[@ConditionsYes='STRUCTURE_UNPACKING']/preceding-sibling::*)" />
+				<ModelConditionState
+					ParseCondStateType="PARSE_NORMAL"
+					ConditionsYes="STRUCTURE_UNPACKING">
+					<Model
+						Name="ABTECHSTRUCTURE_BLD_SKN_NEW" />
+				</ModelConditionState>
+				<xi:include href="DATA:Allied/Structures/AlliedTechStructure.xml"
+					xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw']/a:ModelConditionState[@ConditionsYes='STRUCTURE_UNPACKING']/following-sibling::*)" />
+			</ScriptedModelDraw>
+		</Draws>
+	</GameObject>
+
+	<GameObject id="AlliedWarFactory" inheritFrom="AlliedWarFactory">
+		<Draws>
+			<ScriptedModelDraw
+				id="ModuleTag_Draw"
+				xai:joinAction="Replace" xai:insertPosition="Top"
+				OkToChangeModelColor="true"
+				ExtraPublicBone="BONE_CONTACT_POINT_01 BONE_CONTACT_POINT_02 BONE_CONTACT_POINT_03 BONE_CONTACT_POINT_04 BONE_CONTACT_POINT_05 BONE_CONTACT_POINT_06 BONE_CONTACT_POINT_07 BONE_CONTACT_POINT_08 BONE_CONTACT_POINT_09 BONE_CONTACT_POINT_10"
+				StaticModelLODMode="true">
+				<ModelConditionState
+					ParseCondStateType="PARSE_DEFAULT">
+					<Model
+						Name="ABWARFACTORY_TNW" />
+				</ModelConditionState>
+				<ModelConditionState
+					ParseCondStateType="PARSE_NORMAL"
+					ConditionsYes="BUILD_PLACEMENT_CURSOR">
+					<Model
+						Name="ABWARFACTORY_TNW" />
+				</ModelConditionState>
+				<xi:include href="DATA:Allied/Structures/AlliedWarFactory.xml"
+					xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw']/a:ModelConditionState[@ConditionsYes='BUILD_PLACEMENT_CURSOR']/following-sibling::*)" />
+			</ScriptedModelDraw>
+		</Draws>
+	</GameObject>
+
+	<!-- 按是否在空中选择死亡效果。沿用原版的模块顺序，去掉基类的默认动力学模块。 -->
+	<GameObject id="AlliedAntiGroundAircraft" inheritFrom="AlliedAntiGroundAircraft">
+		<Behaviors xai:joinAction="Replace">
+			<xi:include href="DATA:BaseObjects/BaseObject.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/*)" />
+			<xi:include href="DATA:BaseObjects/BaseVehicle.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/*[not(self::a:DynamicsUpdate)])" />
+			<xi:include href="DATA:Allied/Units/AlliedAntiGroundAircraft.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/a:CreateObjectDie[@id='ModuleTag_CreateObjectDie']/preceding-sibling::*)" />
+			<CreateObjectDie
+				id="ModuleTag_CreateObjectDieAir"
+				CreationList="AUAntiGroundAircraft_Dying_OCL">
+				<DieMuxData
+					DeathTypes="ALL"
+					RequiredStatus="AIRBORNE_TARGET"/>
+			</CreateObjectDie>
+			<CreateObjectDie
+				id="ModuleTag_CreateObjectDieGround"
+				CreationList="AUAntiGroundAircraft_Die_OCL">
+				<DieMuxData
+					DeathTypes="ALL"
+					ExemptStatus="AIRBORNE_TARGET" />
+			</CreateObjectDie>
+			<xi:include href="DATA:Allied/Units/AlliedAntiGroundAircraft.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/a:DynamicsUpdate/following-sibling::*)" />
+		</Behaviors>
+	</GameObject>
+
+	<!-- 雅典娜护盾补充伤害例外，并识别英雄级雅典娜炮的光束。 -->
+	<GameObject id="AlliedAntiStructureVehicle" inheritFrom="AlliedAntiStructureVehicle">
+		<Behaviors>
+			<ShieldSphereUpdate id="ModuleTag_ShieldSphere" DamageTypesNotToAbsorb="+UNRESISTABLE +KI +CRUSH">
+				<IgnoreInsideToInsideCheck>
+					<IncludeThing>AlliedAntiStructureVehicleCannonEffect_Vet</IncludeThing>
+				</IgnoreInsideToInsideCheck>
+			</ShieldSphereUpdate>
+		</Behaviors>
+	</GameObject>
+
+	<!-- 水上死亡使用专用动画，副武器开火动画只播放一次。 -->
+	<GameObject id="AlliedAntiVehicleInfantry" inheritFrom="AlliedAntiVehicleInfantry">
+		<Draws>
+			<ScriptedModelDraw
+				id="ModuleTag_Draw"
+				xai:joinAction="Replace" xai:insertPosition="Top"
+				OkToChangeModelColor="true">
+				<xi:include href="DATA:Allied/Units/AlliedAntiVehicleInfantry.xml"
+					xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw']/a:AnimationState[@ConditionsYes='DYING DEATH_5 OVER_WATER']/preceding-sibling::*)" />
+				<AnimationState
+					ParseCondStateType="PARSE_NORMAL"
+					ConditionsYes="DYING DEATH_5 OVER_WATER">
+					<Animation
+						AnimationName="NPRadiation_WDIEA"
+						AnimationMode="ONCE" />
+				</AnimationState>
+				<xi:include href="DATA:Allied/Units/AlliedAntiVehicleInfantry.xml"
+					xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw']/a:AnimationState[@ConditionsYes='DYING DEATH_5 OVER_WATER']/following-sibling::*[following-sibling::a:AnimationState[@ConditionsYes='DYING DEATH_1']])" />
+				<AnimationState
+					ParseCondStateType="PARSE_NORMAL"
+					ConditionsYes="DYING DEATH_1 OVER_WATER">
+					<Animation
+						AnimationName="NPSkeleton_WDIEA"
+						AnimationMode="ONCE" />
+					<ParticleSysBone
+						BoneName="HIPS"
+						FXParticleSystemTemplate="Soviet_TeslaDeath_Spark"
+						FollowBone="true" />
+				</AnimationState>
+				<xi:include href="DATA:Allied/Units/AlliedAntiVehicleInfantry.xml"
+					xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw']/a:AnimationState[@ConditionsYes='DYING DEATH_2']/following-sibling::*[following-sibling::a:AnimationState[@ConditionsYes='FIRING_B']])" />
+				<AnimationState
+					ParseCondStateType="PARSE_NORMAL"
+					ConditionsYes="FIRING_B">
+					<Animation
+						AnimationName="AUAntiVehicleInfantry_ATKY"
+						AnimationMode="ONCE" />
+				</AnimationState>
+				<xi:include href="DATA:Allied/Units/AlliedAntiVehicleInfantry.xml"
+					xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw']/a:AnimationState[@ConditionsYes='FIRING_B']/following-sibling::*)" />
+			</ScriptedModelDraw>
+		</Draws>
+	</GameObject>
+
+	<!-- 尾焰挂到独立的绘制模块。Top 依次插到表头，先写尾焰再写机身。 -->
+	<GameObject id="AlliedAttackDrone" inheritFrom="AlliedAttackDrone">
+		<Draws>
+			<!-- 尾焰 -->
+			<ScriptedModelDraw xai:insertPosition="Top"
+				id="ModuleTag_FX_JetGlow"
+				AttachToBoneInAnotherModule="FX_JetGlow"
+				OkToChangeModelColor="true">
+				<ModelConditionState
+					ParseCondStateType="PARSE_DEFAULT">
+					<Model Name="FXInvisBone" />
+					<ParticleSysBone
+						BoneName="invisbone01"
+						FXParticleSystemTemplate="AlliedJetTrail"
+						FollowBone="true"
+						PersistID="1"
+						FXAction="SPAWN" />
+					<ParticleSysBone
+						BoneName="invisbone01"
+						FXParticleSystemTemplate="AlliedJetTrailGlow"
+						FollowBone="true"
+						PersistID="2"
+						FXAction="SPAWN" />
+				</ModelConditionState>
+	        </ScriptedModelDraw>
+			<ScriptedModelDraw
+				id="ModuleTag_Draw"
+				xai:joinAction="Replace" xai:insertPosition="Top"
+				OkToChangeModelColor="true"
+				ExtraPublicBone="FX_JetGlow">
+				<ModelConditionState
+					ParseCondStateType="PARSE_DEFAULT">
+					<Model
+						Name="AUDrone" />
+					<WeaponLaunchBone
+						WeaponSlotID="1"
+						WeaponSlotType="PRIMARY_WEAPON"
+						BoneName="AUBomb" />
+				</ModelConditionState>
+				<xi:include href="DATA:Allied/Units/AlliedAttackDrone.xml"
+					xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw']/a:ModelConditionState[@ParseCondStateType='PARSE_DEFAULT']/following-sibling::*)" />
+			</ScriptedModelDraw>
+		</Draws>
+	</GameObject>
+
+	<!-- 世纪轰炸机与维护者使用相同的空中、地面判定。 -->
+	<GameObject id="AlliedBomberAircraft" inheritFrom="AlliedBomberAircraft">
+		<Behaviors xai:joinAction="Replace">
+			<xi:include href="DATA:BaseObjects/BaseObject.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/*)" />
+			<xi:include href="DATA:BaseObjects/BaseVehicle.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/*[not(self::a:DynamicsUpdate)])" />
+			<xi:include href="DATA:Allied/Units/AlliedBomberAircraft.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/a:CreateObjectDie[@id='ModuleTag_CreateObjectDie']/preceding-sibling::*)" />
+			<CreateObjectDie
+				id="ModuleTag_CreateObjectDieAir"
+				CreationList="AUBomberAircraft_Dying_OCL">
+				<DieMuxData
+					DeathTypes="ALL"
+					RequiredStatus="AIRBORNE_TARGET"/>
+			</CreateObjectDie>
+			<CreateObjectDie
+				id="ModuleTag_CreateObjectDieGround"
+				CreationList="AUBomberAircraft_Die_OCL">
+				<DieMuxData
+					DeathTypes="ALL"
+					ExemptStatus="AIRBORNE_TARGET" />
+			</CreateObjectDie>
+			<xi:include href="DATA:Allied/Units/AlliedBomberAircraft.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/a:DynamicsUpdate/following-sibling::*)" />
+		</Behaviors>
+	</GameObject>
+
+	<!-- 优先匹配死亡模型，在普通水上死亡之前插入辐射和电击动画。 -->
+	<GameObject id="AlliedEngineer" inheritFrom="AlliedEngineer">
+		<Draws>
+			<ScriptedModelDraw
+				id="ModuleTag_Draw"
+				xai:joinAction="Replace" xai:insertPosition="Top"
+				ExtraPublicBone="B_Tent07"
+				OkToChangeModelColor="true">
+				<xi:include href="DATA:Allied/Units/AlliedEngineer.xml"
+					xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw']/a:ModelConditionState[@ConditionsYes='PARACHUTING']/preceding-sibling::*)" />
+				<xi:include href="DATA:Allied/Units/AlliedEngineer.xml"
+					xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw']/a:ModelConditionState[@ConditionsYes='DYING DEATH_1' or @ConditionsYes='DYING DEATH_5'])" />
+				<xi:include href="DATA:Allied/Units/AlliedEngineer.xml"
+					xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw']/a:ModelConditionState[@ConditionsYes='PARACHUTING' or @ConditionsYes='STUNNED_FLAILING COLLAPSING' or @ConditionsYes='OVER_WATER'])" />
+				<xi:include href="DATA:Allied/Units/AlliedEngineer.xml"
+					xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw']/a:AnimationState[@ConditionsYes='DYING OVER_WATER']/preceding-sibling::*[self::a:AnimationState or starts-with(@ConditionsYes,'DEPLOYED')])" />
+				<AnimationState
+					ParseCondStateType="PARSE_NORMAL"
+					ConditionsYes="DYING DEATH_5 OVER_WATER">
+					<Animation
+						AnimationName="NPRadiation_WDIEA"
+						AnimationMode="ONCE" />
+				</AnimationState>
+				<AnimationState
+					ParseCondStateType="PARSE_NORMAL"
+					ConditionsYes="DYING DEATH_1 OVER_WATER">
+					<Animation
+						AnimationName="NPSkeleton_WDIEA"
+						AnimationMode="ONCE" />
+					<ParticleSysBone
+						BoneName="HIPS"
+						FXParticleSystemTemplate="Soviet_TeslaDeath_Spark"
+						FollowBone="true" />
+				</AnimationState>
+				<xi:include href="DATA:Allied/Units/AlliedEngineer.xml"
+					xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw']/a:AnimationState[@ConditionsYes='STUNNED_FLAILING OVER_WATER']/following-sibling::*)" />
+			</ScriptedModelDraw>
+		</Draws>
+	</GameObject>
+
+	<!-- 尾焰独立挂接，按老练度区分曳光。 -->
+	<GameObject id="AlliedFighterAircraft" inheritFrom="AlliedFighterAircraft">
+		<Draws>
+			<!-- 尾焰 -->
+			<ScriptedModelDraw xai:insertPosition="Top"
+				id="ModuleTag_FX_Jet_Exhaust_01"
+				AttachToBoneInAnotherModule="FX_Jet_Exhaust_01"
+				OkToChangeModelColor="true">
+				<ModelConditionState
+					ParseCondStateType="PARSE_DEFAULT">
+					<Model Name="FXInvisBone" />
+					<ParticleSysBone
+						BoneName="invisbone01"
+						FXParticleSystemTemplate="AlliedJetTrail"
+						FollowBone="true"
+						PersistID="1"
+						FXAction="SPAWN" />
+					<ParticleSysBone
+						BoneName="invisbone01"
+						FXParticleSystemTemplate="AlliedJetTrailGlow"
+						FollowBone="true"
+						PersistID="2"
+						FXAction="SPAWN" />
+				</ModelConditionState>
+	        </ScriptedModelDraw>
+			<ScriptedModelDraw
+				id="ModuleTag_Draw"
+				xai:joinAction="Replace" xai:insertPosition="Top"
+				OkToChangeModelColor="true"
+				ExtraPublicBone="BONE_FRONT_L BONE_REAR FX_Jet_Exhaust_01">
+				<ModelConditionState
+					ParseCondStateType="PARSE_DEFAULT">
+					<Model
+						Name="AUFighterAircraft_SKN" />
+
+					<WeaponFireFXBone
+						WeaponSlotID="1"
+						WeaponSlotType="PRIMARY_WEAPON"
+						BoneName="BONE_MUZZLE_" />
+					<WeaponLaunchBone
+						WeaponSlotID="1"
+						WeaponSlotType="PRIMARY_WEAPON"
+						BoneName="BONE_MUZZLE_" />
+				</ModelConditionState>
+				<xi:include href="DATA:Allied/Units/AlliedFighterAircraft.xml"
+					xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw']/a:ModelConditionState[@ParseCondStateType='PARSE_DEFAULT']/following-sibling::*)" />
+			</ScriptedModelDraw>
+			<TracerModelDraw id="ModuleTag_TracerModelDraw">
+				<ObjectStatusValidation
+					ForbiddenStatus="WEAPON_UPGRADED_01" />
+			</TracerModelDraw>
+			<TracerModelDraw
+				id="ModuleTag_TracerModelDrawVeterancy"
+				MinLength="20.0"
+				MaxLength="20.0"
+				Width="10.0"
+				MinSpeed="10"
+				MaxSpeed="20"
+				SweepSpeed="1.0"
+				SpreadAngle="7.0"
+				MinTracersPerFrame="0.2"
+				MaxTracersPerFrame="0.3"
+				FrameLifeTime="25"
+				WeaponSlotType="PRIMARY_WEAPON"
+				Texture="FXTracerHeroic"
+				UseAdditiveBlending="true">
+				<HeadColor
+					r="1.0"
+					g="0.0"
+					b="0.0"
+					a="1.0" />
+				<TailColor
+					r="1.0"
+					g="1.0"
+					b="1.0"
+					a="1.0" />
+				<ObjectStatusValidation
+					RequiredStatus="WEAPON_UPGRADED_01"/>
+			</TracerModelDraw>
+
+		</Draws>
+	</GameObject>
+
+	<!-- 展开或释放技能时持续检查前提条件。水上版本继承本地改动。 -->
+	<GameObject id="AlliedMCV" inheritFrom="AlliedMCV">
+		<Behaviors>
+			<ReplaceSelfSpecialAbility id="ModuleTag_ReplaceSelf" Options="+CHECK_SPECIALPOWER_REQUIREMENTS_DURING_UPDATE" />
+		</Behaviors>
+	</GameObject>
+
+	<GameObject
+		id="AlliedMCV_Naval"
+		inheritFrom="AlliedMCV"
+		EditorName="AlliedMCV_Naval"
+		ProductionQueueType="WATERCRAFT">
+		<EquivalentTo>AlliedMCV</EquivalentTo>
+	</GameObject>
+
+	<GameObject id="AlliedMiner" inheritFrom="AlliedMiner">
+		<Behaviors>
+			<ReplaceSelfSpecialAbility id="ModuleTag_ReplaceSelf" Options="+CHECK_SPECIALPOWER_REQUIREMENTS_DURING_UPDATE" />
+		</Behaviors>
+	</GameObject>
+
+	<GameObject
+		id="AlliedMiner_Naval"
+		inheritFrom="AlliedMiner"
+		EditorName="AlliedMiner_Naval"
+		ProductionQueueType="WATERCRAFT">
+		<EquivalentTo>AlliedMiner</EquivalentTo>
+	</GameObject>
+
+	<GameObject id="AlliedSupportAircraft" inheritFrom="AlliedSupportAircraft">
+		<Behaviors>
+			<WeaponFireSpecialAbilityUpdate id="ModuleTag_ShrinkRaySpecialAbilityUpdate" Options="+CHECK_SPECIALPOWER_REQUIREMENTS_DURING_UPDATE" />
+		</Behaviors>
+	</GameObject>
+</AssetDeclaration>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <Includes>
+		<Include type="all" source="ART:Structure/JBNAVALYARD_UPGRADE_TNW.w3x"/>
+		<Include type="all" source="ART:Structure/ABWARFACTORY_TNW.w3x"/>
+		<Include type="all" source="ART:Structure/JBWARFACTORY_UPGRADE_TNW.w3x"/>
+		<Include type="all" source="ART:Structure/JBBARRACKS_UPGRADE_TNW.w3x"/>
+		<Include type="all" source="ART:Structure/ABTECHSTRUCTURE_BLD_SKN_NEW.w3x"/>
+	</Includes>
+</AssetDeclaration>

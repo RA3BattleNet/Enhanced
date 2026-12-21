@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  xmlns:xai="uri:ea.com:eala:asset:instance">
+	<Tags></Tags>
+	<!-- SDK 原件使用相对路径，会绕过 RA 的 BaseStructure。 -->
+	<Includes>
+		<Include
+			type="instance"
+			source="DATA:BaseObjects/BaseStructure.xml" />
+	</Includes>
+	<GameObject
+		id="BaseSovietStructure"
+		inheritFrom="BaseStructure"
+		KindOf="+ACTIVATE_AFTER_UNPACK +CRUSHABLE_BUILDING">
+		<Behaviors>
+			<SquishCollide
+				id ="DefaultSquishCollide"/>
+			<Physics
+				id="ModuleTag_Physics" />
+		</Behaviors>
+		<CrusherInfo
+			id="id_CrusherInfo"
+			CrusherLevel="0"
+			CrushableLevel="40">
+		</CrusherInfo>
+	</GameObject>
+
+</AssetDeclaration>

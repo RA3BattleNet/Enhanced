@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset">
+	<Includes />
+	<UpgradeTemplate id="Upgrade_RA_N01_ResetAllies" Type="OBJECT" />
+	<UpgradeTemplate id="Upgrade_RA_N01_ResetSoviet" Type="OBJECT" />
+	<UpgradeTemplate id="Upgrade_RA_N01_ResetJapan" Type="OBJECT" />
+	<UpgradeTemplate id="Upgrade_RA_N01_ResetNeutral" Type="OBJECT" />
+	<UpgradeTemplate id="Upgrade_RA_N01_Initialized" Type="OBJECT" />
+</AssetDeclaration>

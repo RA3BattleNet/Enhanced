@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<Includes>
+		<Include type="instance" source="DATA:Includes/PlatformSpecificAudioDefines.xml"/>
+	</Includes>
+
+	<!-- 
+		LOD Settings that change dynamically as the game is running.
+	-->
+
+	<DynamicGameLOD id="DynamicLODVeryLow"
+					Level="VERY_LOW"
+					MinimumFPS="0"
+					ParticleSkipMask="3"
+					DebrisSkipMask="0"
+					SlowDeathScale="1.0" />
+
+	<DynamicGameLOD id="DynamicLODLow"
+					Level="LOW"
+					MinimumFPS="0"
+					ParticleSkipMask="3"
+					DebrisSkipMask="0"
+					SlowDeathScale="1.0" />
+
+	<DynamicGameLOD id="DynamicLODMedium"
+					Level="MEDIUM"
+					MinimumFPS="10"
+					ParticleSkipMask="1"
+					DebrisSkipMask="0"
+					SlowDeathScale="1.0" />
+
+	<DynamicGameLOD id="DynamicLODHigh"
+					Level="HIGH"
+					MinimumFPS="20"
+					ParticleSkipMask="0"
+					DebrisSkipMask="0"
+					SlowDeathScale="1.0" />
+
+	<DynamicGameLOD id="DynamicLODVeryHigh"
+					Level="ULTRA_HIGH"
+					MinimumFPS="25"
+					ParticleSkipMask="0"
+					DebrisSkipMask="0"
+					SlowDeathScale="1.0" />
+
+	<AudioLOD id="Low"
+					Level="LOW"
+					AllowReverb="false"
+					AllowCPULimiter="false"
+					CPULimiterLevel="15%"
+					CPULimiterLevelDebug="25%"
+					MaxVoices="75"
+					OutputBitRate="22050"
+					AllowVolumeCompressor="false"
+					MaximumAmbientStreams="0"
+					MinimumLogicalProcessors="0" />
+	<AudioLOD id="High"
+					Level="HIGH"
+					AllowReverb="false"
+					AllowCPULimiter="false"
+					CPULimiterLevel="90%"
+					CPULimiterLevelDebug="90%"
+					MaxVoices="150"
+					OutputBitRate="48000"
+					AllowVolumeCompressor="true"
+					MaximumAmbientStreams="=$PLATFORM_SPECIFIC_MAX_AMBIENT_STREAMS"
+					MinimumLogicalProcessors="2" >
+	</AudioLOD>
+	</AssetDeclaration>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset">
+	<Includes>
+		<!-- 这些原版文件仍要编入，才能带上 RA 的基类、共享片段或引用变化。 -->
+		<Include type="all" source="DATA:Japan/Units/JapanAntiInfantryInfantry.xml" />
+		<Include type="all" source="DATA:Japan/Units/JapanInfiltrationInfantry.xml" />
+		<Include type="all" source="DATA:Japan/Units/JapanScoutInfantry.xml" />
+		<Include type="all" source="DATA:Japan/Units/JapanCommandoTech1.xml" />
+		<Include type="all" source="DATA:Japan/Units/JapanAntiVehicleInfantryTech3.xml" />
+		<Include type="all" source="DATA:Japan/Units/JapanAntiInfantryVehicle.xml" />
+		<Include type="all" source="DATA:Japan/Units/JapanAntiAirVehicleTech1.xml" />
+		<Include type="all" source="DATA:Japan/Units/JapanLightTransportVehicle.xml" />
+		<Include type="all" source="DATA:Japan/Units/JapanAntiVehicleVehicleTech1.xml" />
+		<Include type="all" source="DATA:Japan/Units/JapanAntiVehicleVehicleTech3.xml" />
+		<Include type="all" source="DATA:Japan/Units/JapanMiner.xml" />
+		<Include type="all" source="DATA:Japan/Units/JapanAntiAirShip.xml" />
+		<Include type="all" source="DATA:Japan/Units/JapanNavyScoutShip.xml" />
+		<Include type="all" source="DATA:Japan/Units/JapanAntiStructureShip.xml" />
+		<Include type="all" source="DATA:Japan/Units/JapanAntiVehicleShip.xml" />
+
+		<Include type="all" source="DATA:Japan/Structures/JapanConstructionYard.xml" />
+		<Include type="all" source="DATA:Japan/Structures/JapanPowerPlant.xml" />
+		<Include type="all" source="DATA:Japan/Structures/JapanPowerPlantTurbine.xml" />
+		<Include type="all" source="DATA:Japan/Structures/JapanRefinery.xml" />
+		<Include type="all" source="DATA:Japan/Structures/JapanSuperWeapon.xml" />
+		<Include type="all" source="DATA:Japan/Structures/JapanWallPiece.xml" />
+		<Include type="all" source="DATA:Japan/Structures/JapanWallSegmentPiece.xml" />
+		<Include type="all" source="DATA:Japan/Structures/JapanSuperWeaponAdvanced.xml" />
+		<Include type="all" source="DATA:Japan/Structures/JapanTechStructure.xml" />
+
+		<Include type="all" source="DATA:Japan/Eggs/JapanBarracksEgg.xml" />
+		<Include type="all" source="DATA:Japan/Eggs/JapanNavalYardEgg.xml" />
+		<Include type="all" source="DATA:Japan/Eggs/JapanPowerPlantEgg.xml" />
+		<Include type="all" source="DATA:Japan/Eggs/JapanRefineryEgg.xml" />
+		<Include type="all" source="DATA:Japan/Eggs/JapanSuperWeaponEgg.xml" />
+		<Include type="all" source="DATA:Japan/Eggs/JapanWarFactoryEgg.xml" />
+		<Include type="all" source="DATA:Japan/Eggs/JapanSuperWeaponAdvancedEgg.xml" />
+		<Include type="all" source="DATA:Japan/Eggs/JapanBaseDefenseEgg.xml" />
+		<Include type="all" source="DATA:Japan/Eggs/JapanBaseDefenseAdvancedEgg.xml" />
+		<Include type="all" source="DATA:Japan/Eggs/JapanTechStructureEgg.xml" />
+
+		<Include type="all" source="DATA:Japan/Props/NanoSwarmHiveEffect.xml" />
+
+		<Include type="all" source="ART:FXJapanBuildMask.xml" />
+
+		<!-- 单位和建筑的直接修改。 -->
+		<Include type="all" source="Changes.xml" />
+	</Includes>
+</AssetDeclaration>

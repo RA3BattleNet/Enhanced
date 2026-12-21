@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xai="uri:ea.com:eala:asset:instance">
+	<Tags />
+	<Includes>
+		<Include type="instance" source="EAPrototypes.xml" />
+	</Includes>
+	<!-- 维护者出场即装弹。 -->
+	<WeaponTemplate
+		id="AlliedAntiGroundAircraftMissilePodWeapon"
+		inheritFrom="AlliedAntiGroundAircraftMissilePodWeapon"
+		InstantLoadClipOnActivate="true" />
+	<WeaponTemplate
+		id="AlliedAntiGroundAircraftMissilePodWeapon_AirPower"
+		inheritFrom="AlliedAntiGroundAircraftMissilePodWeapon"
+		ClipSize="3"
+		Flags="+SYNC_AMMO_ON_ACTIVATE">
+		<ClipReloadTime
+			MinSeconds="7s"
+			MaxSeconds="7s" />
+	</WeaponTemplate>
+	<!-- 航母出场即装填。 -->
+	<WeaponTemplate
+		id="AlliedAntiStructureAttackDrones"
+		inheritFrom="AlliedAntiStructureAttackDrones"
+		InstantLoadClipOnActivate="true" />
+
+	<!-- 间谍伪装 可直接选取友军单位-->
+	<WeaponTemplate
+		id="AlliedInfiltrationInfantryDisguiser"
+		inheritFrom="AlliedInfiltrationInfantryDisguiser"
+		RadiusDamageAffects="ALLIES ENEMIES NOT_SIMILAR">
+		<Nuggets>
+			<LuaEventNugget
+				EventName="LuaNugget_AlliedInfiltrationInfantryDisguiser">
+				<SpecialObjectFilter
+					Rule="NONE">
+					<IncludeThing>AlliedAntiVehicleInfantry</IncludeThing>
+				</SpecialObjectFilter>
+			</LuaEventNugget>
+		</Nuggets>
+	</WeaponTemplate>
+	<!-- 世纪轰炸机出场即装弹。 -->
+	<WeaponTemplate
+		id="AlliedBomberAircraftBombWeapon"
+		inheritFrom="AlliedBomberAircraftBombWeapon"
+		InstantLoadClipOnActivate="true" />
+	<WeaponTemplate
+		id="AlliedBomberAircraftBombWeapon_AirPower"
+		inheritFrom="AlliedBomberAircraftBombWeapon"
+		ClipSize="9"
+		FinishAttackOnceStarted="true"
+		Flags="+SYNC_AMMO_ON_ACTIVATE">
+		<ClipReloadTime
+			MinSeconds="10s"
+			MaxSeconds="10s" />
+	</WeaponTemplate>
+
+	<!-- 普通犬和高科技犬都检查冲锋、钻地和帐篷的临时免疫。 -->
+	<WeaponTemplate
+		id="AlliedScoutInfantryBark"
+		inheritFrom="AlliedScoutInfantryBark">
+		<Nuggets xai:joinAction="Replace">
+			<!-- Normal weapon -->
+			<ParalyzeNugget
+				id="DefaultParalyzeNugget"
+				Radius="100.0"
+				DurationSeconds="10s"
+				ParalyzeType="EMP"
+				ParalyzeFX="FX_DogStun"
+				ForbiddenTargetModelCondition="LANDING TAKING_OFF">
+				<SpecialObjectFilter
+					Rule="NONE"
+					Include="INFANTRY"
+					Relationship="ENEMIES"
+					StatusBitFlagsExclude="IMMUNE_TO_BARK END_FIRE_STATE">
+					<ExcludeThing>AlliedAntiNavalScout</ExcludeThing>
+					<ExcludeThing>SovietScoutVehicle</ExcludeThing>
+					<ExcludeThing>AlliedCommandoTech1</ExcludeThing>
+					<ExcludeThing>SovietCommandoTech1</ExcludeThing>
+					<ExcludeThing>JapanCommandoTech1</ExcludeThing>
+				</SpecialObjectFilter>
+				<ForbiddenUpgrade>Upgrade_AlliedHighTechnology</ForbiddenUpgrade>
+			</ParalyzeNugget>
+			<!-- High Technology Special power weapon -->
+			<ParalyzeNugget
+				Radius="100.0"
+				DurationSeconds="15s"
+				ParalyzeType="EMP"
+				ParalyzeFX="FX_DogStun"
+				ForbiddenTargetModelCondition="LANDING TAKING_OFF">
+				<SpecialObjectFilter
+					Rule="NONE"
+					Include="INFANTRY"
+					Relationship="ENEMIES"
+					StatusBitFlagsExclude="IMMUNE_TO_BARK END_FIRE_STATE">
+					<ExcludeThing>AlliedAntiNavalScout</ExcludeThing>
+					<ExcludeThing>SovietScoutVehicle</ExcludeThing>
+					<ExcludeThing>AlliedCommandoTech1</ExcludeThing>
+					<ExcludeThing>SovietCommandoTech1</ExcludeThing>
+					<ExcludeThing>JapanCommandoTech1</ExcludeThing>
+				</SpecialObjectFilter>
+				<RequiredUpgrade>Upgrade_AlliedHighTechnology</RequiredUpgrade>
+			</ParalyzeNugget>
+		</Nuggets>
+	</WeaponTemplate>
+	<!-- 强攻单位时，原版会跳过 SpecialObjectFilter 的状态检查。犬熊乘员的 EMP 还需在效果上排除同一组免疫状态。 -->
+	<WeaponTemplate
+		id="AAAVT1_RoarWeapon"
+		inheritFrom="AAAVT1_RoarWeapon">
+		<Nuggets xai:joinAction="Replace">
+			<ParalyzeNugget
+				ForbiddenTargetObjectStatus="IMMUNE_TO_BARK END_FIRE_STATE"
+				Radius="5.0"
+				DurationSeconds="5s"
+				ParalyzeType="EMP" >
+				<SpecialObjectFilter
+					Rule="ANY"
+					Relationship="ENEMIES"
+					Include="INFANTRY"
+					StatusBitFlagsExclude="IMMUNE_TO_BARK END_FIRE_STATE">
+					<ExcludeThing>AlliedAntiNavalScout</ExcludeThing>
+					<ExcludeThing>SovietScoutVehicle</ExcludeThing>
+					<ExcludeThing>AlliedCommandoTech1</ExcludeThing>
+					<ExcludeThing>SovietCommandoTech1</ExcludeThing>
+					<ExcludeThing>JapanCommandoTech1</ExcludeThing>
+				</SpecialObjectFilter>
+			</ParalyzeNugget>
+		</Nuggets>
+	</WeaponTemplate>
+	<WeaponTemplate
+		id="ABD_RoarWeapon"
+		inheritFrom="AAAVT1_RoarWeapon"
+		AttackRange="300">
+	</WeaponTemplate>
+	<!-- 修复突袭驱逐舰的黑洞装甲吸引 IFV 防空导弹后不受伤害的问题。 -->
+	<WeaponTemplate
+		id="AlliedAntiAirVehicleTech1MissileLauncherWarhead"
+		inheritFrom="AlliedAntiAirVehicleTech1MissileLauncherWarhead"
+		RequiredAntiMask="ANTI_AIRBORNE_VEHICLE ANTI_AIRBORNE_INFANTRY ANTI_GROUND ANTI_STRUCTURE ANTI_WATER">
+		<Nuggets xai:joinAction="Replace">
+			<DamageNugget
+				Damage="25.0"
+				Radius="10.0"
+				DamageTaperOff="0"
+				DamageType="ROCKET"
+				DamageFXType="ALLIED_SAM"
+				DeathType="EXPLODED">
+				<DamageScalarDetails Scalar="0%">
+					<Filter
+						Rule="ALL"
+						StatusBitFlagsExclude="AIRBORNE_TARGET">
+						<ExcludeThing>AlliedAntiNavyShipTech1</ExcludeThing>
+					</Filter>
+				</DamageScalarDetails>
+				<DamageScalarDetails Scalar="0%">
+					<Filter
+						Rule="ANY"
+						Include="STRUCTURE">
+					</Filter>
+				</DamageScalarDetails>
+			</DamageNugget>
+			<SuppressionNugget
+				Radius="20.0"
+				Suppression="2"
+				DurationSeconds="3s" />
+		</Nuggets>
+	</WeaponTemplate>
+</AssetDeclaration>

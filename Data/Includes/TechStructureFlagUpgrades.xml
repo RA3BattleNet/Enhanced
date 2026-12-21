@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FlagUpgrades xmlns="uri:ea.com:eala:asset" xmlns:xai="uri:ea.com:eala:asset:instance">
+	<!-- Reset upgrades must never be granted. Removing one deactivates both modules that reference it. -->
+	<!-- Keep the last flag if a custom map gives a player multiple faction upgrades. -->
+	<ModelConditionUpgrade id="ModuleTag_AlliesFaction" xai:joinAction="Replace" AddConditionFlags="USER_1">
+		<TriggeredBy>Upgrade_AlliesFaction</TriggeredBy>
+		<TriggeredBy>Upgrade_RA_N01_ResetAllies</TriggeredBy>
+		<ConflictsWith>Upgrade_SovietFaction</ConflictsWith>
+		<ConflictsWith>Upgrade_JapanFaction</ConflictsWith>
+	</ModelConditionUpgrade>
+	<ModelConditionUpgrade id="ModuleTag_SovietFaction" xai:joinAction="Replace" AddConditionFlags="USER_2">
+		<TriggeredBy>Upgrade_SovietFaction</TriggeredBy>
+		<TriggeredBy>Upgrade_RA_N01_ResetSoviet</TriggeredBy>
+		<ConflictsWith>Upgrade_AlliesFaction</ConflictsWith>
+		<ConflictsWith>Upgrade_JapanFaction</ConflictsWith>
+	</ModelConditionUpgrade>
+	<ModelConditionUpgrade id="ModuleTag_JapanFaction" xai:joinAction="Replace" AddConditionFlags="USER_3">
+		<TriggeredBy>Upgrade_JapanFaction</TriggeredBy>
+		<TriggeredBy>Upgrade_RA_N01_ResetJapan</TriggeredBy>
+		<ConflictsWith>Upgrade_AlliesFaction</ConflictsWith>
+		<ConflictsWith>Upgrade_SovietFaction</ConflictsWith>
+	</ModelConditionUpgrade>
+
+	<RemoveUpgradeUpgrade id="ModuleTag_RA_N01_Allies">
+		<TriggeredBy>Upgrade_AlliesFaction</TriggeredBy>
+		<TriggeredBy>Upgrade_RA_N01_ResetAllies</TriggeredBy>
+		<ConflictsWith>Upgrade_SovietFaction</ConflictsWith>
+		<ConflictsWith>Upgrade_JapanFaction</ConflictsWith>
+		<UpgradeToRemove>Upgrade_RA_N01_ResetSoviet</UpgradeToRemove>
+		<UpgradeToRemove>Upgrade_RA_N01_ResetJapan</UpgradeToRemove>
+		<UpgradeToRemove>Upgrade_RA_N01_ResetNeutral</UpgradeToRemove>
+	</RemoveUpgradeUpgrade>
+	<RemoveUpgradeUpgrade id="ModuleTag_RA_N01_Soviet">
+		<TriggeredBy>Upgrade_SovietFaction</TriggeredBy>
+		<TriggeredBy>Upgrade_RA_N01_ResetSoviet</TriggeredBy>
+		<ConflictsWith>Upgrade_AlliesFaction</ConflictsWith>
+		<ConflictsWith>Upgrade_JapanFaction</ConflictsWith>
+		<UpgradeToRemove>Upgrade_RA_N01_ResetAllies</UpgradeToRemove>
+		<UpgradeToRemove>Upgrade_RA_N01_ResetJapan</UpgradeToRemove>
+		<UpgradeToRemove>Upgrade_RA_N01_ResetNeutral</UpgradeToRemove>
+	</RemoveUpgradeUpgrade>
+	<RemoveUpgradeUpgrade id="ModuleTag_RA_N01_Japan">
+		<TriggeredBy>Upgrade_JapanFaction</TriggeredBy>
+		<TriggeredBy>Upgrade_RA_N01_ResetJapan</TriggeredBy>
+		<ConflictsWith>Upgrade_AlliesFaction</ConflictsWith>
+		<ConflictsWith>Upgrade_SovietFaction</ConflictsWith>
+		<UpgradeToRemove>Upgrade_RA_N01_ResetAllies</UpgradeToRemove>
+		<UpgradeToRemove>Upgrade_RA_N01_ResetSoviet</UpgradeToRemove>
+		<UpgradeToRemove>Upgrade_RA_N01_ResetNeutral</UpgradeToRemove>
+	</RemoveUpgradeUpgrade>
+	<RemoveUpgradeUpgrade id="ModuleTag_RA_N01_Neutral">
+		<TriggeredBy>Upgrade_RA_N01_Initialized</TriggeredBy>
+		<TriggeredBy>Upgrade_RA_N01_ResetNeutral</TriggeredBy>
+		<ConflictsWith>Upgrade_AlliesFaction</ConflictsWith>
+		<ConflictsWith>Upgrade_SovietFaction</ConflictsWith>
+		<ConflictsWith>Upgrade_JapanFaction</ConflictsWith>
+		<UpgradeToRemove>Upgrade_RA_N01_ResetAllies</UpgradeToRemove>
+		<UpgradeToRemove>Upgrade_RA_N01_ResetSoviet</UpgradeToRemove>
+		<UpgradeToRemove>Upgrade_RA_N01_ResetJapan</UpgradeToRemove>
+	</RemoveUpgradeUpgrade>
+
+	<GrantUpgradeCreate id="ModuleTag_RA_N01_Initialize" UpgradeToGrant="Upgrade_RA_N01_Initialized" />
+</FlagUpgrades>

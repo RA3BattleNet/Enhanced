@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xai="uri:ea.com:eala:asset:instance">
+	<Includes>
+		<Include type="instance" source="DATA:Allied/Structures/AlliedSuperWeaponAdvanced.xml"/>
+		<Include type="instance" source="DATA:Soviet/Structures/SovietSuperWeaponAdvanced.xml"/>
+		<Include type="instance" source="DATA:Japan/Structures/JapanSuperWeaponAdvanced.xml"/>
+	</Includes>
+
+	<!-- EnhancerCorona 在禁用超级武器的对局中替换新创建的高级超武。保留建筑和占领等原有行为。 -->
+	<GameObject
+		id="AlliedSuperWeaponAdvanced_disable"
+		inheritFrom="AlliedSuperWeaponAdvanced"
+		EditorName="AlliedSuperWeaponAdvanced_disable"
+		CommandSet="EmptyCommandSet">
+		<EquivalentTo>AlliedSuperWeaponAdvanced</EquivalentTo>
+		<Behaviors>
+			<!-- 开火与目标信标共用同一模块名，按继承结果移除一次。 -->
+			<SpecialPower id="ModuleTag_ParticleCannon" xai:joinAction="Remove"/>
+			<WeaponFireSpecialAbilityUpdate id="ModuleTag_ParticleCannonUpdate" xai:joinAction="Remove"/>
+
+			<MonitorSpecialPowerTimerUpdate id="ModuleTag_ParticleCannonReadyToFireUpdate" xai:joinAction="Remove"/>
+		</Behaviors>
+		<ClientUpdates>
+			<EvaAnnounceSpecialPowerReadyClientUpdate id="SuperWeaponReady" xai:joinAction="Remove"/>
+			<EvaAnnounceClientCreate id="SuperWeaponDetected" xai:joinAction="Remove"/>
+		</ClientUpdates>
+	</GameObject>
+
+	<GameObject
+		id="SovietSuperWeaponAdvanced_disable"
+		inheritFrom="SovietSuperWeaponAdvanced"
+		EditorName="SovietSuperWeaponAdvanced_disable"
+		CommandSet="EmptyCommandSet">
+		<EquivalentTo>SovietSuperWeaponAdvanced</EquivalentTo>
+		<Behaviors>
+			<SpecialPower id="ModuleTag_VacuumBomb" xai:joinAction="Remove"/>
+			<WeaponFireSpecialAbilityUpdate id="ModuleTag_VacuumBombUpdate" xai:joinAction="Remove"/>
+			<MonitorSpecialPowerTimerUpdate id="ModuleTag_VacuumBombReadyToFireUpdate" xai:joinAction="Remove"/>
+		</Behaviors>
+		<ClientUpdates>
+			<EvaAnnounceSpecialPowerReadyClientUpdate id="VacuumMissileReady" xai:joinAction="Remove"/>
+			<EvaAnnounceClientCreate id="IonCannonDetected" xai:joinAction="Remove"/>
+		</ClientUpdates>
+	</GameObject>
+
+	<GameObject
+		id="JapanSuperWeaponAdvanced_disable"
+		inheritFrom="JapanSuperWeaponAdvanced"
+		EditorName="JapanSuperWeaponAdvanced_disable"
+		CommandSet="EmptyCommandSet">
+		<EquivalentTo>JapanSuperWeaponAdvanced</EquivalentTo>
+		<Behaviors>
+			<OCLSpecialPower id="ModuleTag_OCL_SpecialPower_TelekineticProjectorDevice" xai:joinAction="Remove"/>
+			<MonitorSpecialPowerTimerUpdate id="ModuleTag_TelekineticProjectorDeviceReadyToFireUpdate" xai:joinAction="Remove"/>
+		</Behaviors>
+		<ClientUpdates>
+			<EvaAnnounceSpecialPowerReadyClientUpdate id="TelekineticProjectorReady" xai:joinAction="Remove"/>
+			<EvaAnnounceClientCreate id="TelekineticProjectorDetected" xai:joinAction="Remove"/>
+		</ClientUpdates>
+	</GameObject>
+</AssetDeclaration>

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<AptAptData id="PerformanceStatistics_apt" File="PerformanceStatistics.apt" />
+<AptConstData id="PerformanceStatistics_const" File="PerformanceStatistics.const" />
+<AptDatData id="PerformanceStatistics_dat" File="PerformanceStatistics.dat" />
+<AptGeometryData id="PerformanceStatistics_3" File="PerformanceStatistics_geometry\3.ru" AptID="3"/>
+<AptGeometryData id="PerformanceStatistics_6" File="PerformanceStatistics_geometry\6.ru" AptID="6"/>
+<AptGeometryData id="PerformanceStatistics_7" File="PerformanceStatistics_geometry\7.ru" AptID="7"/>
+</AssetDeclaration>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xai="uri:ea.com:eala:asset:instance">
+	<Tags />
+	<Includes>
+		<Include type="instance" source="EAPrototypes.xml" />
+	</Includes>
+
+	<!-- 米格导弹重新编入，引用下方对驱逐舰生效的弹头。 -->
+	<WeaponTemplate
+		id="SovietFighterAircraftFlakMissile"
+		inheritFrom="SovietFighterAircraftFlakMissile" />
+	<WeaponTemplate
+		id="SovietFighterAircraftFlakMissileWarhead"
+		inheritFrom="SovietFighterAircraftFlakMissileWarhead"
+		RequiredAntiMask="ANTI_AIRBORNE_VEHICLE ANTI_AIRBORNE_INFANTRY ANTI_GROUND ANTI_STRUCTURE ANTI_WATER">
+		<Nuggets xai:joinAction="Replace">
+			<DamageNugget
+				id="DefaultDamageNugget"
+				Damage="95.0"
+				Radius="20"
+				DamageTaperOff="25.0"
+				DamageType="FLAK"
+				DeathType="EXPLODED">
+				<DamageScalarDetails Scalar="0%">
+					<Filter
+						Rule="ALL"
+						StatusBitFlagsExclude="AIRBORNE_TARGET">
+						<ExcludeThing>AlliedAntiNavyShipTech1</ExcludeThing>
+					</Filter>
+				</DamageScalarDetails>
+				<DamageScalarDetails Scalar="0%">
+					<Filter
+						Rule="ANY"
+						Include="STRUCTURE">
+					</Filter>
+				</DamageScalarDetails>
+				<DamageScalarDetails Scalar="200%">
+					<Filter
+						Rule="NONE">
+						<IncludeThing>SovietBomberAircraft</IncludeThing>
+					</Filter>
+				</DamageScalarDetails>
+				<DamageScalarDetails Scalar="50%">
+					<Filter
+						Rule="NONE">
+						<IncludeThing>SovietFighterAircraft</IncludeThing>
+						<IncludeThing>AlliedFighterAircraft</IncludeThing>
+					</Filter>
+				</DamageScalarDetails>
+			</DamageNugget>
+		</Nuggets>
+	</WeaponTemplate>
+	<!-- 战熊与警犬使用同样的眩晕豁免条件。 -->
+	<WeaponTemplate
+		id="SovietScoutInfantryRoar"
+		inheritFrom="SovietScoutInfantryRoar">
+		<Nuggets>
+			<ParalyzeNugget id="DefaultParalyzeNugget">
+				<SpecialObjectFilter StatusBitFlagsExclude="IMMUNE_TO_BARK END_FIRE_STATE" />
+			</ParalyzeNugget>
+		</Nuggets>
+	</WeaponTemplate>
+</AssetDeclaration>

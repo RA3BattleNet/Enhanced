@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xai="uri:ea.com:eala:asset:instance" xmlns:xi="http://www.w3.org/2001/XInclude">
+	<!-- 同名对象继承 SDK 原件，S07、Ambush、Naval 继续继承这里的修改。 -->
+	<!-- Replace 会把模块移到末尾。需要保序时引用前后原节点，或按相反顺序用 Top 插入。 -->
+	<Includes>
+		<Include type="all" source="DATA:GlobalData/GlobalDefines.xml" />
+		<Include type="instance" source="DATA:Japan/Props/JapanBalloonBombProjectile.xml" />
+		<Include type="instance" source="DATA:Japan/Props/JapanPointDefenseDrone.xml" />
+		<Include type="instance" source="DATA:Japan/Props/JapanPointDefenseShield_Collapse.xml" />
+		<Include type="instance" source="DATA:Japan/Structures/JapanBarracks.xml" />
+		<Include type="instance" source="DATA:Japan/Structures/JapanBaseDefense.xml" />
+		<Include type="instance" source="DATA:Japan/Structures/JapanBaseDefenseAdvanced.xml" />
+		<Include type="instance" source="DATA:Japan/Structures/JapanNavalYard.xml" />
+		<Include type="instance" source="DATA:Japan/Structures/JapanWarFactory.xml" />
+		<Include type="instance" source="DATA:Japan/Units/JapanAntiStructureVehicle.xml" />
+		<Include type="instance" source="DATA:Japan/Units/JapanAntiVehicleInfantry.xml" />
+		<Include type="instance" source="DATA:Japan/Units/JapanEngineer.xml" />
+		<Include type="instance" source="DATA:Japan/Units/JapanMCV.xml" />
+	</Includes>
+
+	<GameObject id="JapanBalloonBomb" inheritFrom="JapanBalloonBomb">
+		<Draws>
+			<ScriptedModelDraw id="ModuleTag_ScriptedModelDraw" OkToChangeModelColor="true" />
+		</Draws>
+	</GameObject>
+
+	<GameObject id="JapanFallingBalloonBomb" inheritFrom="JapanFallingBalloonBomb">
+		<Draws>
+			<ScriptedModelDraw id="ModuleTag_ScriptedModelDraw" OkToChangeModelColor="true" />
+		</Draws>
+	</GameObject>
+
+	<GameObject id="JapanRisingBalloon" inheritFrom="JapanRisingBalloon">
+		<Draws>
+			<ScriptedModelDraw id="ModuleTag_ScriptedModelDraw" OkToChangeModelColor="true" />
+		</Draws>
+	</GameObject>
+
+	<GameObject id="JapanPointDefenseDrone" inheritFrom="JapanPointDefenseDrone">
+		<Draws>
+			<ScriptedModelDraw id="ModuleTag_Draw" ExtraPublicBone="FX_Bone_01 FX_Bone_02 FX_Bone_03" NoRotate="true" xai:joinAction="Replace">
+				<ModelConditionState ParseCondStateType="PARSE_DEFAULT">
+					<Model Name="FXPointDefenseShield" />
+				</ModelConditionState>
+				<ModelConditionState ParseCondStateType="PARSE_NORMAL" ConditionsYes="REALLYDAMAGED">
+					<Model Name="FXPointDefenseShield" />
+					<ParticleSysBone BoneName="FX_Bone_01" FXParticleSystemTemplate="JapanVehicleDamagedFire" FollowBone="true" />
+					<ParticleSysBone BoneName="FX_Bone_01" FXParticleSystemTemplate="JapanVehicleDamagedLight" FollowBone="true" />
+					<ParticleSysBone BoneName="FX_Bone_01" FXParticleSystemTemplate="JapanVehicleDamagedSmoke" FollowBone="true" />
+					<ParticleSysBone BoneName="FX_Bone_01" FXParticleSystemTemplate="JapanVehicleDamagedSparks" FollowBone="true" />
+					<ParticleSysBone BoneName="FX_Bone_02" FXParticleSystemTemplate="JapanVehicleDamagedFire" FollowBone="true" />
+					<ParticleSysBone BoneName="FX_Bone_02" FXParticleSystemTemplate="JapanVehicleDamagedLight" FollowBone="true" />
+					<ParticleSysBone BoneName="FX_Bone_02" FXParticleSystemTemplate="JapanVehicleDamagedSmoke" FollowBone="true" />
+					<ParticleSysBone BoneName="FX_Bone_03" FXParticleSystemTemplate="JapanVehicleDamagedSparks" FollowBone="true" />
+					<ParticleSysBone BoneName="FX_Bone_03" FXParticleSystemTemplate="JapanVehicleDamagedFire" FollowBone="true" />
+					<ParticleSysBone BoneName="FX_Bone_03" FXParticleSystemTemplate="JapanVehicleDamagedLight" FollowBone="true" />
+					<ParticleSysBone BoneName="FX_Bone_03" FXParticleSystemTemplate="JapanVehicleDamagedSmoke" FollowBone="true" />
+					<ParticleSysBone BoneName="FX_Bone_03" FXParticleSystemTemplate="JapanVehicleDamagedSparks" FollowBone="true" />
+				</ModelConditionState>
+				<ModelConditionState ParseCondStateType="PARSE_NORMAL" ConditionsYes="DAMAGED">
+					<Model Name="FXPointDefenseShield" />
+					<ParticleSysBone BoneName="FX_Bone_01" FXParticleSystemTemplate="JapanVehicleDamagedSmoke" FollowBone="true" />
+				</ModelConditionState>
+				<AnimationState ParseCondStateType="PARSE_DEFAULT">
+					<Animation AnimationName="FXPointDefenseShield" AnimationMode="LOOP" AnimationBlendTime="15" />
+				</AnimationState>
+			</ScriptedModelDraw>
+		</Draws>
+	</GameObject>
+
+	<GameObject id="JapanPointDefenseShield_Collapse" inheritFrom="JapanPointDefenseShield_Collapse">
+		<Draws>
+			<DynamicsDraw id="ModuleTag_Draw" Collision="NONINTERCOLLIDING" FlingPerturbation="15" Explodiness="2" xai:joinAction="Replace">
+				<ModelConditionState ParseCondStateType="PARSE_DEFAULT">
+					<Model Name="FXPointDefenseShield_COL" />
+					<ParticleSysBone BoneName="Bone_D_01" FXParticleSystemTemplate="JapanVehicleDamagedFire" FollowBone="true" />
+					<ParticleSysBone BoneName="Bone_D_01" FXParticleSystemTemplate="JapanVehicleDamagedLight" FollowBone="true" />
+					<ParticleSysBone BoneName="Bone_D_01" FXParticleSystemTemplate="JapanVehicleDamagedSmoke" FollowBone="true" />
+					<ParticleSysBone BoneName="Bone_D_01" FXParticleSystemTemplate="JapanVehicleDamagedSparks" FollowBone="true" />
+					<ParticleSysBone BoneName="Bone_D_02" FXParticleSystemTemplate="JapanVehicleDamagedFire" FollowBone="true" />
+					<ParticleSysBone BoneName="Bone_D_02" FXParticleSystemTemplate="JapanVehicleDamagedLight" FollowBone="true" />
+					<ParticleSysBone BoneName="Bone_D_02" FXParticleSystemTemplate="JapanVehicleDamagedSmoke" FollowBone="true" />
+					<ParticleSysBone BoneName="Bone_D_02" FXParticleSystemTemplate="JapanVehicleDamagedSparks" FollowBone="true" />
+					<ParticleSysBone BoneName="Bone_D_03" FXParticleSystemTemplate="JapanVehicleDamagedFire" FollowBone="true" />
+					<ParticleSysBone BoneName="Bone_D_03" FXParticleSystemTemplate="JapanVehicleDamagedLight" FollowBone="true" />
+					<ParticleSysBone BoneName="Bone_D_03" FXParticleSystemTemplate="JapanVehicleDamagedSmoke" FollowBone="true" />
+					<ParticleSysBone BoneName="Bone_D_03" FXParticleSystemTemplate="JapanVehicleDamagedSparks" FollowBone="true" />
+				</ModelConditionState>
+				<BoneVolumes>
+					<BoneVolume BoneName="Bone_D_01" Mass="43" Spinniness="5.0" ContactTag="DEBRIS">
+						<Box HalfSizeX="2.444" HalfSizeY="2.394" HalfSizeZ="0.373">
+							<Translation x="-0.008" y="-13.551" z="51.039" />
+							<Rotation x="0.0" y="0.0" z="0.0" w="1.0" />
+						</Box>
+					</BoneVolume>
+					<BoneVolume BoneName="Bone_D_02" Mass="53" Spinniness="5.0" ContactTag="DEBRIS">
+						<Box HalfSizeX="2.737" HalfSizeY="2.628" HalfSizeZ="0.373">
+							<Translation x="12.439" y="7.46" z="51.039" />
+							<Rotation x="0.0" y="0.0" z="0.0" w="1.0" />
+						</Box>
+					</BoneVolume>
+					<BoneVolume BoneName="Bone_D_03" Mass="53" Spinniness="5.0" ContactTag="DEBRIS">
+						<Box HalfSizeX="2.737" HalfSizeY="2.628" HalfSizeZ="0.373">
+							<Translation x="-12.455" y="7.46" z="51.039" />
+							<Rotation x="0.0" y="0.0" z="0.0" w="1.0" />
+						</Box>
+					</BoneVolume>
+				</BoneVolumes>
+				<Lifetime Delay="5s" FadeTime="4s" />
+			</DynamicsDraw>
+		</Draws>
+	</GameObject>
+
+	<!-- 升级附件使用新模型，保留两侧的原版绘制模块。 -->
+	<GameObject id="JapanBarracks" inheritFrom="JapanBarracks">
+		<Draws xai:joinAction="Replace">
+			<xi:include href="DATA:Japan/Structures/JapanBarracks.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw_UPGRADE']/preceding-sibling::*)" />
+			<ScriptedModelDraw id="ModuleTag_Draw_UPGRADE" ExtraPublicBone="FX_BONE_UPGRADE_DISH">
+				<ModelConditionState ParseCondStateType="PARSE_DEFAULT">
+					<Model Name="JBBARRACKS_UPGRADE_TNW" />
+				</ModelConditionState>
+				<ModelConditionState ParseCondStateType="PARSE_NORMAL" ConditionsYes="BUILD_PLACEMENT_CURSOR">
+					<Model Name="" />
+				</ModelConditionState>
+				<ModelConditionState ParseCondStateType="PARSE_NORMAL" ConditionsYes="STRUCTURE_UNPACKING">
+					<Model Name="" />
+				</ModelConditionState>
+				<ModelConditionState ParseCondStateType="PARSE_NORMAL" ConditionsYes="SOLD">
+					<Model Name="" />
+				</ModelConditionState>
+			</ScriptedModelDraw>
+			<xi:include href="DATA:Japan/Structures/JapanBarracks.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw_UPGRADE']/following-sibling::*)" />
+		</Draws>
+	</GameObject>
+
+	<!-- 建造期间停止炮塔扫描。死亡音效由防御塔自己的模块提供。 -->
+	<GameObject id="JapanBaseDefense" inheritFrom="JapanBaseDefense">
+		<Behaviors xai:joinAction="Replace">
+			<xi:include href="DATA:BaseObjects/BaseObject.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/*)" />
+			<xi:include href="DATA:BaseObjects/BaseStructure.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/*[not(@id='ModuleTag_DieSound')])" />
+			<WeaponSetUpdate id="ModuleTag_WeaponSetUpdate">
+				<WeaponSlotTurret ID="1">
+					<Weapon Ordering="PRIMARY_WEAPON" Template="JapanBaseDefenseGunGround" ForbiddenObjectStatus="GENERIC_TOGGLE_STATE" />
+					<Weapon Ordering="PRIMARY_WEAPON" Template="JapanBaseDefenseGunAir" ObjectStatus="GENERIC_TOGGLE_STATE" />
+					<TurretSettings
+						TurretTurnRate="480"
+						TurretPitchRate="360"
+						AllowsPitch="true"
+						MinimumPitch="-60d"
+						PitchHeight="90%"
+						MinIdleScanTime="1.0s"
+						MaxIdleScanTime="6.0s"
+						MinIdleScanAngle="0.0"
+						MaxIdleScanAngle="360.0"
+						InvalidIdleScanObjectStatus="UNDER_CONSTRUCTION">
+						<TurretAITargetChooserData StartupDelay="1.0s">
+							<ObjectVisionRange id="ObjectVisionRange_Aircraft" Range="100">
+								<Filter Rule="ANY" Include="INFANTRY VEHICLE AIRCRAFT" StatusBitFlags="AIRBORNE_TARGET" />
+							</ObjectVisionRange>
+						</TurretAITargetChooserData>
+					</TurretSettings>
+				</WeaponSlotTurret>
+			</WeaponSetUpdate>
+			<xi:include href="DATA:Japan/Structures/JapanBaseDefense.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/a:WeaponSetUpdate/following-sibling::*)" />
+		</Behaviors>
+	</GameObject>
+
+	<GameObject
+		id="JapanBaseDefense_S07"
+		inheritFrom="JapanBaseDefense"
+		BuildTime="5"
+		EnergyProduction="-5"
+		EditorName="JapanBaseDefense_S07"
+		EditorSorting="CAMPAIGN_UNITS">
+		<Behaviors>
+			<StructureUnpackUpdate id="ModuleTag_StructureUnpack_02" xai:joinAction="Replace" UnpackTime="5s" />
+		</Behaviors>
+	</GameObject>
+
+	<!-- 高级塔还需使用自身的水上平台摧毁效果。 -->
+	<GameObject id="JapanBaseDefenseAdvanced" inheritFrom="JapanBaseDefenseAdvanced">
+		<Behaviors xai:joinAction="Replace">
+			<xi:include href="DATA:BaseObjects/BaseObject.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/*)" />
+			<xi:include href="DATA:BaseObjects/BaseStructure.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/*[not(@id='ModuleTag_DieSound')])" />
+			<WeaponSetUpdate id="ModuleTag_Weapon01SetUpdate">
+				<WeaponSlotTurret ID="1">
+					<Weapon Ordering="PRIMARY_WEAPON" Template="JapanBaseDefenseAdvancedBeamWeapon" />
+					<TurretSettings
+						TurretTurnRate="180"
+						TurretPitchRate="100"
+						AllowsPitch="true"
+						MinimumPitch="-60d"
+						PitchHeight="90%"
+						MinIdleScanTime="1.0s"
+						MaxIdleScanTime="5.0s"
+						MinIdleScanAngle="0.0"
+						MaxIdleScanAngle="90.0"
+						InvalidIdleScanObjectStatus="UNDER_CONSTRUCTION">
+						<TurretAITargetChooserData />
+					</TurretSettings>
+				</WeaponSlotTurret>
+			</WeaponSetUpdate>
+			<xi:include href="DATA:Japan/Structures/JapanBaseDefenseAdvanced.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/a:WeaponSetUpdate/following-sibling::*[following-sibling::a:CreateObjectDie[@id='ModuleTag_Platform_CreateObjectDie']])" />
+			<CreateObjectDie
+				id="ModuleTag_Platform_CreateObjectDie"
+				CreationList="JBBaseDefenseAdvanced_Platform_Die_OCL">
+				<DieMuxData DeathTypes="ALL" DeathTypesForbidden="SUICIDED" RequiredStatus="OVER_WATER" />
+			</CreateObjectDie>
+			<xi:include href="DATA:Japan/Structures/JapanBaseDefenseAdvanced.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/a:CreateObjectDie[@id='ModuleTag_Platform_CreateObjectDie']/following-sibling::*)" />
+		</Behaviors>
+	</GameObject>
+
+	<GameObject id="JapanNavalYard" inheritFrom="JapanNavalYard">
+		<Draws xai:joinAction="Replace">
+			<xi:include href="DATA:Japan/Structures/JapanNavalYard.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw_UPGRADE']/preceding-sibling::*)" />
+			<ScriptedModelDraw id="ModuleTag_Draw_UPGRADE" ExtraPublicBone="FX_BONE_UPGRADE_DISH">
+				<ModelConditionState ParseCondStateType="PARSE_DEFAULT">
+					<Model Name="JBNAVALYARD_UPGRADE_TNW" />
+				</ModelConditionState>
+				<ModelConditionState ParseCondStateType="PARSE_NORMAL" ConditionsYes="BUILD_PLACEMENT_CURSOR">
+					<Model Name="" />
+				</ModelConditionState>
+				<ModelConditionState ParseCondStateType="PARSE_NORMAL" ConditionsYes="STRUCTURE_UNPACKING">
+					<Model Name="" />
+				</ModelConditionState>
+				<ModelConditionState ParseCondStateType="PARSE_NORMAL" ConditionsYes="SOLD">
+					<Model Name="" />
+				</ModelConditionState>
+			</ScriptedModelDraw>
+			<xi:include href="DATA:Japan/Structures/JapanNavalYard.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw_UPGRADE']/following-sibling::*)" />
+		</Draws>
+	</GameObject>
+
+	<GameObject id="JapanWarFactory" inheritFrom="JapanWarFactory">
+		<Draws xai:joinAction="Replace">
+			<xi:include href="DATA:Japan/Structures/JapanWarFactory.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw_UPGRADE']/preceding-sibling::*)" />
+			<ScriptedModelDraw id="ModuleTag_Draw_UPGRADE" ExtraPublicBone="FX_BONE_UPGRADE_DISH">
+				<ModelConditionState ParseCondStateType="PARSE_DEFAULT">
+					<Model Name="JBWARFACTORY_UPGRADE_TNW" />
+				</ModelConditionState>
+				<ModelConditionState ParseCondStateType="PARSE_NORMAL" ConditionsYes="BUILD_PLACEMENT_CURSOR">
+					<Model Name="" />
+				</ModelConditionState>
+				<ModelConditionState ParseCondStateType="PARSE_NORMAL" ConditionsYes="STRUCTURE_UNPACKING">
+					<Model Name="" />
+				</ModelConditionState>
+				<ModelConditionState ParseCondStateType="PARSE_NORMAL" ConditionsYes="SOLD">
+					<Model Name="" />
+				</ModelConditionState>
+			</ScriptedModelDraw>
+			<xi:include href="DATA:Japan/Structures/JapanWarFactory.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw_UPGRADE']/following-sibling::*)" />
+		</Draws>
+	</GameObject>
+
+	<GameObject id="JapanAntiStructureVehicle" inheritFrom="JapanAntiStructureVehicle">
+		<Draws>
+			<ScriptedModelDraw
+				id="ModuleTag_FireingDraw"
+				AttachToBoneInAnotherModule="FX_Weapon01"
+				xai:joinAction="Replace"
+				xai:insertPosition="Top">
+				<ModelConditionState ParseCondStateType="PARSE_DEFAULT">
+					<Model Name="" />
+				</ModelConditionState>
+				<ModelConditionState ParseCondStateType="PARSE_NORMAL" ConditionsYes="PREATTACK_A">
+					<Model Name="JUAntiStructureVehicleFX" />
+				</ModelConditionState>
+				<ModelConditionState ParseCondStateType="PARSE_NORMAL" ConditionsYes="FIRING_A">
+					<Model Name="JUAntiStructureVehicleFX" />
+				</ModelConditionState>
+				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="FIRING_A" Flags="START_FRAME_LAST">
+					<Animation
+						AnimationName="JUAntiStructureVehicleFX"
+						AnimationMode="ONCE_BACKWARDS"
+						AnimationBlendTime="0"
+						AnimationAbsoluteTime="1s" />
+				</AnimationState>
+				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="PREATTACK_A">
+					<Animation
+						AnimationName="JUAntiStructureVehicleFX"
+						AnimationMode="ONCE"
+						UseWeaponTiming="true"
+						WeaponTimingOrdering="PRIMARY_WEAPON"
+						WeaponTimingSlotID="1"
+						AnimationBlendTime="0" />
+				</AnimationState>
+			</ScriptedModelDraw>
+			<TruckDraw
+				id="ModuleTag_Draw"
+				OkToChangeModelColor="true"
+				LeftFrontTireBone="Bone_Tracks_Front_Left"
+				RightFrontTireBone="Bone_Tracks_Front_Right"
+				LeftRearTireBone="Bone_Tire_Middle_Left"
+				RightRearTireBone="Bone_Tire_Middle_Right"
+				MidLeftRearTireBone="Bone_Tire_Left"
+				MidRightRearTireBone="Bone_Tire_Right"
+				LeftRearTireBone2="Bone_Tire_Back_Left"
+				RightRearTireBone2="Bone_Tire_Back_Right"
+				TireRotationMultiplier="0.2"
+				TireRotationMultiplierFront="0.0"
+				InitialRecoilSpeed="0.75"
+				MaxRecoilDistance="5"
+				RecoilDamping="2.0"
+				RecoilSettleSpeed="1.0"
+				ExtraPublicBone="FX_Weapon01 BONE_GUN01 FXHEADLIGHT Bone_Tread_Front_Left Bone_Tread_Front_Right Bone_Tracks_Front_Left FXDAMAGE01 Bone_Tracks_Front_Right Bone_Tire_Middle_Left Bone_Tire_Middle_Right Bone_Tire_Left Bone_Tire_Right Bone_Tire_Back_Left Bone_Tire_Back_Right"
+				TrackMarks="EXTnkTrack"
+				TrackMarksLeftBone="Bone_Tire_Back_Left"
+				TrackMarksRightBone="Bone_Tire_Back_Right"
+				xai:joinAction="Replace"
+				xai:insertPosition="Top">
+				<TreadScrollingMap
+					LeftTrack="Bone_Tread_Front_Left"
+					RightTrack="Bone_Tread_Front_Right"
+					SpeedMultiplier="-0.06"
+					TreadDriveSpeedFraction="10%" />
+				<TreadTerrainParticles>DefaultTankTerrainParticleMapping</TreadTerrainParticles>
+				<ModelConditionState ParseCondStateType="PARSE_DEFAULT" RetainSubObjects="true">
+					<Model Name="JUAntiStructureVehicle_SKN" />
+					<WeaponFireFXBone WeaponSlotID="1" WeaponSlotType="PRIMARY_WEAPON" BoneName="FX_Weapon01" />
+					<WeaponRecoilBone WeaponSlotID="1" WeaponSlotType="PRIMARY_WEAPON" BoneName="BONE_GUN01" />
+					<WeaponLaunchBone WeaponSlotID="1" WeaponSlotType="PRIMARY_WEAPON" BoneName="FX_Weapon01" />
+					<WeaponFireFXBone WeaponSlotID="2" WeaponSlotType="PRIMARY_WEAPON" BoneName="FX_Weapon01" />
+					<WeaponLaunchBone WeaponSlotID="2" WeaponSlotType="PRIMARY_WEAPON" BoneName="FX_Weapon01" />
+					<Turret TurretNameKey="Turret" TurretPitch="Turret_Pitch" TurretID="1" />
+				</ModelConditionState>
+				<ModelConditionState ParseCondStateType="PARSE_NORMAL" ConditionsYes="FORMATION_PREVIEW">
+					<Model Name="JUAntiStructureVehicle_SKN" />
+				</ModelConditionState>
+				<ModelConditionState ParseCondStateType="PARSE_NORMAL" RetainSubObjects="true" ConditionsYes="DAMAGED">
+					<Model Name="JUAntiStructureVehicle_SKN" />
+					<ParticleSysBone BoneName="FXDAMAGE01" FXParticleSystemTemplate="JapanVehicleDamagedSmoke" FollowBone="true" />
+				</ModelConditionState>
+				<ModelConditionState ParseCondStateType="PARSE_NORMAL" RetainSubObjects="true" ConditionsYes="REALLYDAMAGED">
+					<Model Name="JUAntiStructureVehicle_SKN" />
+					<Texture Original="JUAntiStructureVehicle" New="JUAntiStructureVehicle_D" />
+					<ParticleSysBone BoneName="FXDAMAGE01" FXParticleSystemTemplate="JapanVehicleDamagedSmoke" FollowBone="true" />
+					<ParticleSysBone BoneName="FXDAMAGE01" FXParticleSystemTemplate="JapanVehicleDamagedSparks" FollowBone="true" />
+					<ParticleSysBone BoneName="FXDAMAGE01" FXParticleSystemTemplate="JapanVehicleDamagedFire" FollowBone="true" />
+				</ModelConditionState>
+				<AnimationState ParseCondStateType="PARSE_DEFAULT">
+					<Animation AnimationName="JUAntiStructureVehicle_IDLA" AnimationMode="ONCE" AnimationBlendTime="15" />
+				</AnimationState>
+				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="TURN_LEFT">
+					<Animation AnimationName="JUAntiStructureVehicle_TRNL" AnimationMode="ONCE" AnimationBlendTime="15" />
+				</AnimationState>
+				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="TURN_RIGHT">
+					<Animation AnimationName="JUAntiStructureVehicle_TRNR" AnimationMode="ONCE" AnimationBlendTime="15" />
+				</AnimationState>
+				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="MOVING">
+					<Animation AnimationName="JUAntiStructureVehicle_MOVA" AnimationMode="ONCE" AnimationBlendTime="15" />
+				</AnimationState>
+				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="FIRING_A" />
+				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="PREATTACK_A" />
+			</TruckDraw>
+		</Draws>
+	</GameObject>
+
+	<GameObject id="JapanAntiVehicleInfantry" inheritFrom="JapanAntiVehicleInfantry">
+		<Behaviors>
+			<ToggleStatusSpecialAbilityUpdate
+				id="ModuleTag_ToggleSpiderHole"
+				Options="RECONSTITUTE_STORED_COMMAND"
+				SpecialPowerTemplate="SpecialPower_ToggleSpiderHole"
+				UnpackTime="0s"
+				xai:joinAction="Replace">
+				<ToggleState>
+					<SkirmishAiInfo ToggleHint="TOGGLE_DEFAULT" />
+				</ToggleState>
+				<ToggleState
+					ObjectStatus="IMMOBILE_ALLOW_ROTATE NO_ATTACK END_FIRE_STATE IN_SPIDER_HOLE"
+					AttributeModifier="AttributeModifer_SpiderHole"
+					EnterStateSound="JAP_Tankbuster_BurrowInMS">
+					<SkirmishAiInfo ToggleHint="TOGGLE_DEFENSE_SELF_ONLY" />
+					<Module ModuleId="ModuleTag_SpiderHoleUpdate" TriggerAtTargetPosition="false" TriggerType="SELF_POSITION" />
+				</ToggleState>
+			</ToggleStatusSpecialAbilityUpdate>
+			<SpiderHoleUpdate id="ModuleTag_SpiderHoleUpdate" Radius="5" ScanFrequency="0.5s" xai:joinAction="Replace">
+				<ObjectFilter Rule="ANY" Relationship="ALLIES NEUTRAL ENEMIES" Include="VEHICLE" />
+			</SpiderHoleUpdate>
+			<ModelConditionUpgrade id="ModuleTag_JapanFaction" AddConditionFlags="USER_8" xai:joinAction="Replace">
+				<TriggeredBy>Upgrade_AlliesFaction</TriggeredBy>
+			</ModelConditionUpgrade>
+			<ModelConditionUpgrade id="ModuleTag_SovietFaction" AddConditionFlags="USER_9" xai:joinAction="Replace">
+				<TriggeredBy>Upgrade_SovietFaction</TriggeredBy>
+			</ModelConditionUpgrade>
+			<StatusBitsUpgrade id="ModuleTag_VeterancyUpgrade" StatusToSet="WEAPON_UPGRADED_01" xai:joinAction="Replace">
+				<TriggeredBy>Upgrade_Veterancy_HEROIC</TriggeredBy>
+			</StatusBitsUpgrade>
+		</Behaviors>
+	</GameObject>
+
+	<GameObject
+		id="JapanAntiVehicleInfantry_Ambush"
+		inheritFrom="JapanAntiVehicleInfantry"
+		EditorName="JapanAntiVehicleInfantry_SpiderHole">
+		<EquivalentTo>JapanAntiVehicleInfantry</EquivalentTo>
+		<Behaviors>
+			<ActivateSpecialPowerOnCreate id="ModuleTag_ActivateToggleSpiderHole">
+				<SpecialPowerTemplate>SpecialPower_ToggleSpiderHole</SpecialPowerTemplate>
+			</ActivateSpecialPowerOnCreate>
+		</Behaviors>
+	</GameObject>
+
+	<!-- 让电击、辐射死亡模型优先于水上和技能状态。水上辐射死亡另用专用动画。 -->
+	<GameObject id="JapanEngineer" inheritFrom="JapanEngineer">
+		<Draws>
+			<ScriptedModelDraw id="ModuleTag_Draw" OkToChangeModelColor="true" xai:joinAction="Replace" xai:insertPosition="Top">
+				<xi:include href="DATA:Japan/Units/JapanEngineer.xml"
+					xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw']/a:ModelConditionState[@ConditionsYes='OVER_WATER USER_1']/preceding-sibling::*)" />
+				<xi:include href="DATA:Japan/Units/JapanEngineer.xml"
+					xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw']/a:ModelConditionState[@ConditionsYes='DYING DEATH_1' or @ConditionsYes='DYING DEATH_5'])" />
+				<xi:include href="DATA:Japan/Units/JapanEngineer.xml"
+					xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw']/a:ModelConditionState[contains(@ConditionsYes,'OVER_WATER') or @ConditionsYes='USER_1'])" />
+				<xi:include href="DATA:Japan/Units/JapanEngineer.xml"
+					xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw']/a:AnimationState[following-sibling::a:AnimationState[@ConditionsYes='DYING DEATH_5']])" />
+				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="DYING DEATH_5 OVER_WATER">
+					<Animation AnimationName="NPRadiation_WDIEA" AnimationMode="ONCE" />
+				</AnimationState>
+				<xi:include href="DATA:Japan/Units/JapanEngineer.xml"
+					xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(//a:ScriptedModelDraw[@id='ModuleTag_Draw']/a:AnimationState[@ConditionsYes='DYING DEATH_5' or preceding-sibling::a:AnimationState[@ConditionsYes='DYING DEATH_5']])" />
+			</ScriptedModelDraw>
+		</Draws>
+	</GameObject>
+
+	<GameObject id="JapanMCV" inheritFrom="JapanMCV">
+		<Behaviors>
+			<ReplaceSelfSpecialAbility
+				id="ModuleTag_ReplaceSelf"
+				Options="+CHECK_SPECIALPOWER_REQUIREMENTS_DURING_UPDATE" />
+		</Behaviors>
+	</GameObject>
+
+	<GameObject id="JapanMCV_Naval" inheritFrom="JapanMCV" EditorName="JapanMCV_Naval" ProductionQueueType="WATERCRAFT">
+		<EquivalentTo>JapanMCV</EquivalentTo>
+	</GameObject>
+</AssetDeclaration>

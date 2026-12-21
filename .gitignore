@@ -1,0 +1,16 @@
+/.work/
+/.local/
+/tools/__pycache__/
+
+# Flash publishes SWF beside each FLA. Keep temporary authoring/converter output out of source control.
+/UI/flash/*/*.html
+/UI/flash/*/*.swd
+/UI/flash/*/*.eaf
+/UI/flash/*/*.flm
+/UI/flash/*/*.hash
+/UI/flash/*/*.tac
+/UI/flash/*/*_art/
+/UI/flash/*/*_geometry/
+/UI/flash/*/*_sounds/
+/UI/flash/*/*_textures/
+/UI/flash/*/*_videos/

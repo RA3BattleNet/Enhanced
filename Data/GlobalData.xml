@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<Tags></Tags>
+	<Includes>
+		<!-- 地图 Lua 可用的属性调整。 -->
+		<Include type="all" source="GlobalData/AttributeModifier_MapLua.xml" />
+
+		<Include type="all" source="GlobalData/BaseAttributeModifier.xml" />
+		<Include type="all" source="GlobalData/SpecialPowerOverrides.xml" />
+
+		<Include type="all" source="GlobalData/FXList.xml" />
+		<Include type="all" source="GlobalData/FXParticleSystemTemplate.xml" />
+
+		<Include type="all" source="GlobalData/BaseWeapon.xml" />
+		<Include type="all" source="GlobalData/Weapon_Allied.xml" />
+		<Include type="all" source="GlobalData/Weapon_Soviet.xml" />
+		<Include type="all" source="GlobalData/Weapon_Japan.xml" />
+		<Include type="all" source="GlobalData/Weapon_PlayerPower.xml" />
+
+		<Include type="all" source="GlobalData/Voice.xml" />
+
+		<!-- 玩家技能书引用了上面修改的帝国技能，保留这条编译入口。 -->
+		<Include type="all" source="DATA:System/PlayerSpellBook.xml" />
+		<Include type="all" source="GlobalData/ObjectCreationLists.xml" />
+
+		<Include type="all" source="GlobalData/W3X.xml" />
+	</Includes>
+</AssetDeclaration>

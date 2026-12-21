@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xai="uri:ea.com:eala:asset:instance" xmlns:xi="http://www.w3.org/2001/XInclude">
+	<Includes>
+		<Include type="all" source="DATA:GlobalData/GlobalDefines.xml" />
+		<Include type="instance" source="DATA:Soviet/Props/SovietMagneticBomb.xml" />
+		<Include type="instance" source="DATA:Soviet/Structures/SovietBaseDefenseAdvanced.xml" />
+		<Include type="instance" source="DATA:Soviet/Structures/SovietTechStructure.xml" />
+		<Include type="instance" source="DATA:Soviet/Units/SovietAntiInfantryInfantry.xml" />
+		<Include type="instance" source="DATA:Soviet/Units/SovietAntiVehicleInfantry.xml" />
+		<Include type="instance" source="DATA:Soviet/Units/SovietHeavyAntiVehicleInfantry.xml" />
+		<Include type="instance" source="DATA:Soviet/Units/SovietMCV.xml" />
+		<Include type="instance" source="DATA:Soviet/Units/SovietSurveyor.xml" />
+	</Includes>
+
+	<!-- 磁雷的经验归布雷者。 -->
+	<GameObject id="SovietMagneticBomb" inheritFrom="SovietMagneticBomb" KindOf="+PASS_EXPERIENCE_TO_PRODUCER" />
+
+	<GameObject id="SovietBaseDefenseAdvanced" inheritFrom="SovietBaseDefenseAdvanced">
+		<Behaviors>
+			<NotifyWhenAttackingBehavior id="ModuleTag_NotifyFriends">
+				<AcceptableFriends xai:joinAction="Replace"
+					Rule="NONE"
+					Relationship="ALLIES">
+					<IncludeThing>SovietHeavyAntiVehicleInfantry</IncludeThing>
+					<IncludeThing>SovietAntiNavyShipTech1</IncludeThing>
+					<IncludeThing>SovietAntiVehicleVehicleTech2</IncludeThing>
+				</AcceptableFriends>
+			</NotifyWhenAttackingBehavior>
+		</Behaviors>
+	</GameObject>
+
+	<GameObject id="SovietTechStructure" inheritFrom="SovietTechStructure">
+		<Behaviors>
+			<ProductionUpdate id="ModuleTag_ProductionUpdate" xai:joinAction="Remove" />
+		</Behaviors>
+	</GameObject>
+
+	<!-- 以下三名步兵在原位置替换武器列表。保留两个父级和单位自身的其他模块。 -->
+	<GameObject id="SovietAntiInfantryInfantry" inheritFrom="SovietAntiInfantryInfantry">
+		<Behaviors xai:joinAction="Replace">
+			<xi:include href="DATA:BaseObjects/BaseObject.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/*)" />
+			<xi:include href="DATA:BaseObjects/BaseInfantry.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/*)" />
+			<WeaponSetUpdate
+				id="ModuleTag_WeaponSetUpdate">
+				<WeaponSlotHardpoint
+					ID="1">
+					<Weapon
+						Ordering="PRIMARY_WEAPON"
+						Template="SovietAntiInfantryInfantryAK47"
+						ForbiddenObjectStatus="GENERIC_TOGGLE_STATE INSIDE_GARRISON"/>
+					<Weapon
+						Ordering="PRIMARY_WEAPON"
+						Template="SovietAntiInfantryInfantryAK47"
+						ObjectStatus="INSIDE_GARRISON"/>
+					<Weapon
+						Ordering="SECONDARY_WEAPON"
+						Template="SovietAntiInfantryInfantryMolotovCocktail"
+						ObjectStatus="GENERIC_TOGGLE_STATE"
+						ForbiddenObjectStatus="INSIDE_GARRISON"/>
+				</WeaponSlotHardpoint>
+			</WeaponSetUpdate>
+			<xi:include href="DATA:Soviet/Units/SovietAntiInfantryInfantry.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/*[not(self::a:WeaponSetUpdate)])" />
+		</Behaviors>
+	</GameObject>
+
+	<GameObject id="SovietAntiVehicleInfantry" inheritFrom="SovietAntiVehicleInfantry">
+		<Behaviors xai:joinAction="Replace">
+			<xi:include href="DATA:BaseObjects/BaseObject.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/*)" />
+			<xi:include href="DATA:BaseObjects/BaseInfantry.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/*)" />
+			<WeaponSetUpdate
+				id="ModuleTag_WeaponSetUpdate">
+				<WeaponSlotHardpoint
+					ID="1"
+					AllowInterleavedFiring="false"
+					InterleavedStyle="INTERLEAVE_FIRST_AVAILABLE"
+					WeaponChoiceCriteria="PREFER_MOST_DAMAGE">
+					<Weapon
+						Ordering="PRIMARY_WEAPON"
+						Template="SovietAntiVehicleFlakLauncher"
+						ForbiddenObjectStatus="GENERIC_TOGGLE_STATE"/>
+					<Weapon
+						Ordering="PRIMARY_WEAPON"
+						Template="SovietAntiVehicleFlakLauncher"
+						ObjectStatus="INSIDE_GARRISON"/>
+					<Weapon
+						Ordering="PRIMARY_WEAPON"
+						Template="SovietAntiVehicleInfantryMagneticBomb"
+						ObjectStatus="GENERIC_TOGGLE_STATE"
+						ForbiddenObjectStatus="INSIDE_GARRISON"/>
+				</WeaponSlotHardpoint>
+				<WeaponSlotHardpoint
+					ID="2">
+					<Weapon
+						Ordering="PRIMARY_WEAPON"
+						Template="SovietAntiVehicleFlakLauncher_Aircraft"
+						ForbiddenObjectStatus="GENERIC_TOGGLE_STATE"/>
+					<Weapon
+						Ordering="PRIMARY_WEAPON"
+						Template="SovietAntiVehicleFlakLauncher_Aircraft"
+						ObjectStatus="INSIDE_GARRISON"/>
+				</WeaponSlotHardpoint>
+			</WeaponSetUpdate>
+			<xi:include href="DATA:Soviet/Units/SovietAntiVehicleInfantry.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/*[not(self::a:WeaponSetUpdate)])" />
+		</Behaviors>
+	</GameObject>
+
+	<GameObject id="SovietHeavyAntiVehicleInfantry" inheritFrom="SovietHeavyAntiVehicleInfantry">
+		<Behaviors xai:joinAction="Replace">
+			<xi:include href="DATA:BaseObjects/BaseObject.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/*)" />
+			<xi:include href="DATA:BaseObjects/BaseInfantry.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/*)" />
+			<WeaponSetUpdate
+				id="ModuleTag_WeaponSetUpdate">
+				<WeaponSlotHardpoint
+					ID="1">
+					<Weapon
+						Ordering="PRIMARY_WEAPON"
+						Template="SovietHeavyAntiVehicleInfantryTeslaGun"
+						ForbiddenObjectStatus="GENERIC_TOGGLE_STATE INSIDE_GARRISON CHARGING_BASE_DEFENSES"/>
+					<Weapon
+						Ordering="SECONDARY_WEAPON"
+						Template="SovietHeavyAntiVehicleInfantryTeslaLinkGun"
+						ForbiddenObjectStatus="GENERIC_TOGGLE_STATE INSIDE_GARRISON"/>
+					<Weapon
+						Ordering="SECONDARY_WEAPON"
+						Template="SovietHeavyAntiVehicleInfantryTeslaGun"
+						ObjectStatus="INSIDE_GARRISON"/>
+				</WeaponSlotHardpoint>
+			</WeaponSetUpdate>
+			<xi:include href="DATA:Soviet/Units/SovietHeavyAntiVehicleInfantry.xml"
+				xpointer="xmlns(a=uri:ea.com:eala:asset) xpointer(/a:AssetDeclaration/a:GameObject/a:Behaviors/*[not(self::a:WeaponSetUpdate)])" />
+		</Behaviors>
+	</GameObject>
+
+	<GameObject id="SovietMCV" inheritFrom="SovietMCV">
+		<Behaviors>
+			<ReplaceSelfSpecialAbility id="ModuleTag_ReplaceSelf" Options="+CHECK_SPECIALPOWER_REQUIREMENTS_DURING_UPDATE" />
+		</Behaviors>
+	</GameObject>
+
+	<GameObject
+		id="SovietMCV_Naval"
+		inheritFrom="SovietMCV"
+		EditorName="SovietMCV_Naval"
+		ProductionQueueType="WATERCRAFT">
+		<EquivalentTo>SovietMCV</EquivalentTo>
+	</GameObject>
+
+	<GameObject id="SovietSurveyor" inheritFrom="SovietSurveyor">
+		<Behaviors>
+			<ReplaceSelfSpecialAbility id="ModuleTag_ReplaceSelf" Options="+CHECK_SPECIALPOWER_REQUIREMENTS_DURING_UPDATE" />
+		</Behaviors>
+	</GameObject>
+
+	<GameObject
+		id="SovietSurveyor_Naval"
+		inheritFrom="SovietSurveyor"
+		EditorName="SovietSurveyor_Naval"
+		ProductionQueueType="WATERCRAFT">
+		<EquivalentTo>SovietSurveyor</EquivalentTo>
+		<GameDependency
+			xai:joinAction="Replace">
+			<RequiredObject>SovietNavalYard</RequiredObject>
+		</GameDependency>
+	</GameObject>
+</AssetDeclaration>

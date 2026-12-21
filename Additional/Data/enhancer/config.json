@@ -1,0 +1,60 @@
+{
+    // 由 Data/Scripts/RA3LuaBridge.json 的 loadEnhancerCorona 请求加载。
+    // 保留现有配置和界面即可沿用 RA3E 的扩展页。下方的可选规则不影响当前默认设置。
+    // 普通生产栏仅对 MaxSimultaneousOfType 为 2 至 10 的模板取消 Shift 批量。原版三阵营没有符合条件的常规模板。
+    "enableShiftBuildFix": true,
+    // 地编玩家脚本修复存在同步风险，RA3E 保持关闭。
+    "enablePlayerScriptFix": false,
+    // 启用可移动生产建筑支持。RA3E 未配置 MovableStructure 名单。推土机施工还需 TruckerAssistStructure 和施工脚本，见 docs/configuration.md。
+    "enableMovableStructure": true,
+    // 为单槽建筑队列补齐本应立即完成的进度，避免高延迟时反复点击苏联建筑图标才能选址。展开时间不变。
+    "enableSovietStructurePlaceWhenLagFix": true,
+    // 使用整数。11 允许相关接口处理八个参与者，不会增加房间人数，也不会将七行计分板扩成九行。
+    "version": 11,
+    // 可选规则。RA3E 隐藏两个复选框，保留 DLL 规则和 Lua 查询。只读取状态不需要填替换表。
+    // 要让房主勾选，请看 UI/flash/CoronaUIMain/CoronaGameSettingsNewPanel.as 的 createTab 和 tools/RULE-CONTROLS.md。
+    // 日冕扩展模式 CoronaPVE 对应 exIsCoronaPVEEnabled()。可将普通模板换成自己的 PvE 模板。
+    // 散矿 LooseOre 对应 exIsLooseOreEnable()。替换矿点、矿场、矿车等对象时用 ScatterOreNodeReplaceObject。
+    // 以下仅示意原 ID 到新 ID 的映射。使用前换成已编入的真实 ID。AI 个性未备齐时保留该行注释。
+    // "CoronaPVEReplaceObject": { "OriginalObjectId": "MyPveObjectId" },
+    // "ScatterOreNodeReplaceObject": { "OriginalOreNodeId": "MyLooseOreNodeId" },
+    // "ScatterOreAIReplace": { "OriginalPersonalityId": "MyLooseOrePersonalityId" },
+
+    // 勾选禁超武时写入各玩家的禁建清单。帝国禁用的是生产核心的模板。
+    "DisableSuperWeapons": [
+        "AlliedSuperWeaponAdvanced",
+        "AlliedSuperWeapon",
+        "SovietSuperWeaponAdvanced",
+        "SovietSuperWeapon",
+        "JapanSuperWeaponAdvancedEgg",
+        "JapanSuperWeaponEgg"
+    ],
+    // 只在对应建筑队列为空时允许这些模板下单。原版帝国建造厂队列容量为 1，受理结果相同。
+    // 若像日冕一样扩充队列，可用此名单禁止把围墙排在其他项目后面。详见 docs/configuration.md。
+    "DisallowQueueStructure": [
+        "JapanWallPiece"
+    ],
+    // 对局启用禁超武时，将地图预置和后续创建的高级超武换成不能发射的同型建筑。
+    // 模板位于 Data/DisabledSuperWeapons.xml。支援型超武只列入上面的禁建名单。
+    "DisableSuperWeaponsReplaceObject": {
+        "AlliedSuperWeaponAdvanced": "AlliedSuperWeaponAdvanced_disable",
+        "SovietSuperWeaponAdvanced": "SovietSuperWeaponAdvanced_disable",
+        "JapanSuperWeaponAdvanced": "JapanSuperWeaponAdvanced_disable"
+    },
+    // 这些同类建筑多选时共用生产栏，这里对 MaxSimultaneousOfType >= 1 的项目单独取消 Shift 批量。
+    // 名单非空还启用 W 选择己方同类建筑、编组及共同集结点。普通拖框另查 MovableStructure。
+    "MultiSelectVirtualListObject": [
+        "AlliedAirfield",
+        "AlliedBarracks",
+        "AlliedNavalYard",
+        "AlliedWarFactory",
+        "SovietAirfield",
+        "SovietBarracks",
+        "SovietNavalYard",
+        "SovietWarFactory",
+        "JapanBarracks",
+        "JapanNavalYard",
+        "JapanWarFactory",
+        "JapanConstructionYard"
+    ]
+}

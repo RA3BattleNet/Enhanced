@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset">
+	<Includes>
+		<Include
+			type="all"
+			source="DATA:GlobalData/GlobalDefines.xml" />
+	</Includes>
+	<ObjectCreationList
+		id="OCL_SovietTerrorDroneEggs">
+		<CreateObject
+			Options="ISSUE_MOVE_AFTER_CREATION DO_NOT_COPY_SHADERS DO_NOT_COPY_SCALE REQUIRES_LIVE_PLAYER"
+			Disposition="ON_GROUND_ALIGNED"
+			TempModelCondition="UNPACKING"
+			TempModelConditionTime="2s">
+			<CreateObject>SovietScoutVehicle</CreateObject>
+		</CreateObject>
+	</ObjectCreationList>
+</AssetDeclaration>
