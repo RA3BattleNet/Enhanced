@@ -1,6 +1,6 @@
 # 把 RA3E 的菜单用到自己的模组里
 
-[项目首页](../README.md) · [配置参考](../docs/configuration.md) · [预览包构建](../docs/build.md) · [恢复可选规则](../tools/RULE-CONTROLS.md)
+[项目首页](../README.md) · [按功能选取文件](../docs/modding.md#保留自己的菜单) · [配置参考](../docs/configuration.md) · [预览包构建](../docs/build.md) · [恢复可选规则](../tools/RULE-CONTROLS.md)
 
 想定制遭遇战或联机房间的扩展选项，直接从 [CoronaGameSettingsNewPanel.as](flash/CoronaUIMain/CoronaGameSettingsNewPanel.as) 的 `createTab()` 入手；想保留自有菜单但接入版本检查，重点阅读[版本检查怎样接入](#版本检查怎样接入)；沿用 RA3E 现有界面时，使用仓库里的预编译资源即可。
 
@@ -11,6 +11,8 @@
 | 改动控件、界面布局或 ActionScript 源码 | [Flash 编辑工程](flash/) | 兼容的 Flash 编辑器、SWF 转换器、MOD SDK |
 
 ## 直接复用预编译资源
+
+如果沿用 RA3E 菜单，使用下表前四组即可，性能面板按需选择。只想给自有菜单接入版本检查，可以直接跳到[提示层接入](#版本检查怎样接入)。
 
 从 [Additional/Data/aptui](../Additional/Data/aptui/) 复制每组菜单的 `.manifest`、`.bin`、`.imp`、`.relo` 以及配套 `.version` 文件，放进你模组 BIG 的 `Data/aptui/` 目录下。务必原样保留文件名与 `.version` 文件内容，且不要把 FLA、SWF 或 APT 编辑 XML 打进玩家包。
 
@@ -24,9 +26,9 @@
 
 除 `enhancerApt`（7 行计分板）外，其余四组界面均可直接从 [APT 源文件](aptui/) 复编。
 
-移植时请同步合并[两份 JSON 配置](../docs/configuration.md)与[界面词条](../Additional/Data/mod.str)；如需禁用地图预置的超级武器，别漏掉对应的[替换模板](../docs/configuration.md)。
+复用扩展页时，按[需要的规则](../docs/modding.md#让房主选择对局规则)配置 EnhancerCorona，并为控件提供[界面文本](../docs/configuration.md#为模组补充游戏文本)。要让地图预置的进攻型超武也无法发射，还需编入[替换模板](../docs/configuration.md#禁用超级武器的实现机制)。
 
-如果沿用双语启动提示，还需一并复制 [Fonts](../Additional/Data/Fonts/) 目录下的字体与许可文件——只有提示正文显式指定了 `RA Menu SC`，确保在未加载客户端时依然能正常渲染中文，其余界面仍按原版规则选字。定制提示文案时，记得替换其中的项目名、客户端名与网址。
+RA3E 把中英文提示直接写在[菜单脚本](flash/CoronaMainMenuOverlay/scripts/CoronaMainMenuOverlay.as#L58)中，退出按钮沿用原版的 `APT:DISCONNECTQUITGAME`。这样即使客户端没有加载，玩家也能看懂提示。沿用这套中文提示时，请带上 [Fonts](../Additional/Data/Fonts/) 中的字体和许可文件。只有提示正文指定了 `RA Menu SC`，其余界面仍按原版规则选字。
 
 ### 修改启动提示的中文
 
@@ -36,7 +38,7 @@
 python tools/build_menu_font.py 'C:\Windows\Fonts\NotoSansSC-VF.ttf'
 ```
 
-用于自有模组时，请同步修改生成脚本中字体说明（名称记录 10）里的项目名，将产出的 TTF 放回 `Additional/Data/Fonts/`，再重编改过的界面。**务必保留字体内部的字族名 `RA Menu SC`**：原版引擎按字族名排序缺字回退链路，随意改名可能让这个子集字库排到战网黑体之前，导致游戏内其他界面缺字显示方框。
+为自己的模组重新生成字体时，可以把生成脚本中字体说明（名称记录 10）里的项目名换成自己的。将产出的 TTF 放回 `Additional/Data/Fonts/`，再重编改过的界面。沿用上述提示脚本时请保留字族名 `RA Menu SC`。更改字族名会影响游戏的字体回退顺序，建议同时检查其他界面的中文显示。
 
 ## 两个版本文件各做什么
 
@@ -51,21 +53,34 @@ python tools/build_menu_font.py 'C:\Windows\Fonts\NotoSansSC-VF.ttf'
 
 ## 版本检查怎样接入
 
-整套版本检查由客户端、模组配置与主菜单三方协同完成，职责边界清晰：
+版本检查用到客户端上报的兼容版本和模组声明的最低要求。
 
 - **客户端负责 DLL 配套**：支持该约定的启动客户端负责提供并注入匹配的扩展组件，同时向游戏上报 `CORONA_LAUNCHER_VERSION`。该数值沿用日冕客户端的协议编号，代表 DLL 兼容版本，与战网 Desktop 版本、内容包版本及 Windows 文件属性中的 DLL 版本号彼此独立。
-- **模组负责声明最低要求**：在 [RA3LuaBridge.json](../Additional/Data/Scripts/RA3LuaBridge.json) 中配置 `defines.REQUIRED_CORONA_LAUNCHER_VERSION`；需要 EnhancerCorona 时，仅需在同一文件顶层将 `"loadEnhancerCorona"` 设为 `true`，具体启用的功能则写在 [enhancer/config.json](../Additional/Data/enhancer/config.json) 中。模组作者无需逐个检查 DLL，也不必自行编写注入逻辑。请勿在模组里写入 `CORONA_LAUNCHER_VERSION`，否则配置合并时会覆盖客户端上报的真实版本。`RA3E_VERSION` 供[地图脚本识别模组](../docs/lua.md#在地图里识别-ra3e)，不参与菜单的兼容版本比较。
-- **菜单负责拦截与提示**：只要模组依赖这些扩展功能，就应保留此检查入口或在自有主菜单中实现同等拦截，避免玩家在缺少客户端支持的情况下直接进局导致异常。
+- **模组声明最低要求**　RA3E 的菜单从 [RA3LuaBridge.json](../Additional/Data/Scripts/RA3LuaBridge.json) 读取 `defines.REQUIRED_CORONA_LAUNCHER_VERSION`。请勿在模组中填写 `CORONA_LAUNCHER_VERSION`，否则会覆盖客户端上报的值。`RA3E_VERSION` 只供[地图脚本识别模组](../docs/lua.md#识别模组和判断函数是否可用)。需要 EnhancerCorona 时，用 [`loadEnhancerCorona` 请求加载](../docs/modding.md#什么时候还需要-enhancercorona)，无需逐个检查 DLL。
+- **菜单负责拦截与提示**　如果模组依赖这些组件，强烈建议在主菜单检查兼容版本。未检测到客户端或版本过低时，阻止玩家进入游戏，并说明如何启动或更新客户端。提示的语言、布局和文本来源可以自行选择。
 
-具体执行链如下：
+RA3E 的预编译菜单按以下顺序完成检查。
 
 1. 原版前端通过[入口选择文件](#两个版本文件各做什么)加载 `feg_m_main_cor.manifest`（流内部沿用 `feg_m_main` 的对象名）。
 2. [feg_m_main](aptui/feg_m_main_cor/) 在 `coronaMC` 中调用 `loadMovie("CoronaUIMain.swf")`——这里的 SWF 文件名是引擎索引 APT 资源所用的逻辑名。该入口基于 EA 原版 APT 直接修改，没有对应的 FLA/SWF 工程。
 3. [CoronaUIMain.as](flash/CoronaUIMain/CoronaUIMain.as) 在主菜单初始化阶段调用 [MainMenuOverlayLoader.as](flash/CoronaUIMain/MainMenuOverlayLoader.as)，保留原版 `checkForNewPatch` 逻辑并紧接着加载 `CoronaMainMenuOverlay.swf`。RA3E 完整保留原版战役点击流程，不做拦截。
 4. [CoronaMainMenuOverlay.as](flash/CoronaMainMenuOverlay/scripts/CoronaMainMenuOverlay.as) 通过 `LanyiRa3LuaGetDefines` 读取要求值与客户端上报值，按 `.` 分段转为数字逐段比较：首个不同的段决定大小，前缀完全一致时再比段数。请严格使用约定的纯数字格式，留意 `3.12.9701` 与 `3.12.9701.0` 因段数不同会被判定为不等。
-5. 版本达标时提示层会自动卸载，主菜单照常运行；未检测到上报或版本过低时，显示对应的中英文说明，点击退出按钮触发 `%ExitApplication`。由于正文直接内置在 APT 中，即便客户端完全未加载也能正常显示。弹窗右下角会同时标出最低要求与客户端上报值；若两者都读不到，则显示 `Corona DLL compat: min N/A (not supplied) | not reported`（占位文本不参与数值比较）。日后[提高或调整最低要求](../docs/build.md#改版本要求或文字)时，只需修改 JSON 并重新打包。
+5. 版本达标时提示层会自动卸载，主菜单照常运行；未检测到上报或版本过低时，显示对应的中英文说明，点击退出按钮触发 `%ExitApplication`。弹窗右下角会同时标出最低要求与客户端上报值；若两者都读不到，则显示 `Corona DLL compat: min N/A (not supplied) | not reported`（占位文本不参与数值比较）。日后[提高或调整最低要求](../docs/build.md#改版本要求或文字)时，只需修改 JSON 并重新打包。
 
-**如果你已有自己的前端界面**：请将第 2、3 步整合进自有的加载与初始化流程。两个同名的 `.version` 文件不会自动合并，仅把提示层打进 BIG 也不会自动触发它；如果你的模组存在跳过主菜单的直进路径，则应由启动端在该路径上完成兼容版本校验。
+**已有自己的主菜单**　可以自行比较上报版本与最低要求，也可以参考 [MainMenuOverlayLoader.as](flash/CoronaUIMain/MainMenuOverlayLoader.as) 的 `enableLauncherVersionCheck`。复用 RA3E 的提示层时，带上 `coronamainmenuoverlay` 组及[中文字体和许可](../Additional/Data/Fonts/)，加载前将 `_root.lanyiTemporaryMainMenuOverlayData` 设为 `"CORONA_LAUNCHER_VERSION"`。记得把[提示中的项目名、客户端名和网址](#修改启动提示的中文)改成自己的。保留自有菜单入口时，跳过 `feg_m_main.version`，直接复制它会切换整个入口。
+
+若启动方式会跳过主菜单，请在启动端完成同样的版本校验。
+
+## 在自有界面中加载局内控件
+
+多建筑共用侧栏、扩展计分板和自定义按钮都要调用 `enhancerApt` 里的控件。先在模组中[启用 EnhancerCorona](../docs/modding.md#什么时候还需要-enhancercorona)，带上 `enhancerapt` 四件套与 `enhancerApt.version`，再参考 [CoronaUIMain.Main](flash/CoronaUIMain/CoronaUIMain.as#L28)，在 `_level0.hud` 已经存在时加载一次。
+
+```actionscript
+_level0.hud.createEmptyMovieClip("enhancerAptImpl", 50);
+_level0.hud.enhancerAptImpl.loadMovie("enhancerapt.swf");
+```
+
+插件按上面的路径查找控件。自有 HUD 已占用深度 50 时请选一个空闲深度，保留实例名。已由 `CoronaUIMain` 加载的项目不用重复创建。若另有自制计分板，先确认两套界面没有占用相同的位置，再用自己的显示逻辑决定何时打开。只想用 `exMessageAppendToMessageArea` 在左下角显示消息，则可以直接用游戏原有的消息区。
 
 ## 修改扩展设置页
 

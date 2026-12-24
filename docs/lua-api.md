@@ -1,6 +1,6 @@
-# RA3E 常用 Lua 扩展速查
+# 红警 3 Lua 扩展速查
 
-[地图练习](lua.md) · [按主题查找](examples/README.md) · [RA3LuaBridge 示例](examples/Examples.lua) · [EnhancerCorona 函数与回调](examples/EnhancerCorona.lua)
+[在地编中使用 Lua](lua.md) · [接入所需文件](modding.md#让脚本找到并操作单位) · [按主题查找](examples/README.md) · [RA3LuaBridge 示例](examples/Examples.lua) · [EnhancerCorona 函数与回调](examples/EnhancerCorona.lua)
 
 | 常见需求 | 推荐入口 |
 | --- | --- |
@@ -12,11 +12,9 @@
 | 统计生命值、矿脉采量与部队价值 | `ObjectGetCurrentHealth`、`ObjectGetGatheredOreAmount`、`GetPlayerAllUnitsValue` |
 | 在屏幕上输出本地化提示 | `TextTranslate`、`exMessageAppendToMessageArea` |
 
-本页精选了 35 个高频接口。**无 `ex` 前缀的由 RA3LuaBridge 提供，带 `ex` 前缀的由 EnhancerCorona 提供**，均同时在对象脚本与隔离地图脚本中注册（不涵盖动画脚本）。地图脚本需开启 `isolatedLuaStateForMapScript`；调用 `ex` 系列接口还需开启 `loadEnhancerCorona` 并确保插件加载成功，配置参见 [RA3E 当前配置](../Additional/Data/Scripts/RA3LuaBridge.json)。
+在启用了地图 Lua 的模组中，可以直接在[地编动作](lua.md#在地图中显示第一条消息)里调用相应的函数。下表中以 `ex` 开头的函数由 EnhancerCorona 提供，其余扩展函数由 RA3LuaBridge 提供。模组作者可参考[接入指南](modding.md#接入日冕的引擎扩展)。
 
-如果一张地图需要同时兼容多个模组，建议先[读取 `RA3E_VERSION`](lua.md#在地图里识别-ra3e) 识别环境，再对所需函数逐一判空。
-
-**阅读约定**：下表中的 `a`、`b`、`unit` 等对象参数通常同时接受引擎传入的对象表或局内数字对象 ID；所有示例遵循 Lua 4.0.1 语法。多数 LuaBridge 查询在失败时返回 `nil, err`——只需首返回值时可直接写 `local a = GetObjectByScriptName("ProbeA")`。布尔型查询通常返回 `1` 或 `nil`，注意在 Lua 4 中数字 `0` 同样为真。
+**阅读约定**：下表中的 `a`、`b`、`unit` 等对象参数通常同时接受引擎传入的对象表或局内数字对象 ID；所有示例遵循 Lua 4.0.1 语法。多数 RA3LuaBridge 查询在失败时返回 `nil, err`——只需首返回值时可直接写 `local a = GetObjectByScriptName("ProbeA")`。布尔型查询通常返回 `1` 或 `nil`，注意在 Lua 4 中数字 `0` 同样为真。
 
 ## 查找、辨认与归属
 
@@ -75,6 +73,8 @@ end
 ```
 
 `DistType` 除 `CENTER_2D`（平面中心距）外，还支持 `CENTER_3D`、`CIRCLE`、`SPHERE` 与 `EXTENTS_3D`。底层机制上，范围查找走空间分区，全图查找走对象表，两者覆盖装饰物或特殊对象的范围可能存在差异；出于性能考虑，切忌逐帧执行全图扫描。
+
+如果要从这些步兵里找出最近的一名，请[逐个比较距离](lua.md#查找附近的单位)。如果只需统计一方兵力，可以直接取[玩家的单位集合](examples/Examples.lua#L667)，省去全图搜索。
 
 ## 载具、驻军、附着与目标
 
@@ -136,11 +136,4 @@ if TextTranslate and exMessageAppendToMessageArea then
 end
 ```
 
-> **联机同步提醒**：本地化文本、界面可用性、画面显示及客户端本地偏好因人而异，切勿让它们介入单位生成、伤害结算或胜负判定；调试消息也请仅用于离线验证。调用任意扩展函数前，均应确认对应插件已加载。
-
-## 源码对应位置
-
-- **RA3LuaBridge**（对照 RA3LuaInterop `6559876`）：函数注册与 `FastHash` 在 `RA3LuaBridge/RA3LuaBridge.cpp`，对象与玩家查询在 `GameObject.cpp`，筛选器与距离枚举在 `ObjectFilter.cpp` 与 `PartitionManager.hpp`，译文查询在 `GameText.cpp`。
-- **EnhancerCorona**（对照 `c9d6395`）：环境挂载在 `Lua/Ra3Lua.cpp`，消息、地形与计数器注册在 `Lua/LuaExtRegistry.cpp`，`ex` 前缀包装与返回值转换在 `Lua/LuaFuncExt.h`。
-
-本页基于上述源码核对签名与行为约定；不同发布版 DLL 可能存在细微差异，实际接入时请结合目标客户端逐项验证。
+[把脚本用在联机地图里](lua.md#把脚本用在联机地图里) · [按主题查找更多示例](examples/README.md)

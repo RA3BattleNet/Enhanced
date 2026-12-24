@@ -6,7 +6,7 @@
 
 如果你希望在自有模组或自定义地图中启用它们，建议先阅读 [createTab()](../UI/flash/CoronaUIMain/CoronaGameSettingsNewPanel.as) 中的两段注释代码以及 [config.json](../Additional/Data/enhancer/config.json) 里的可选映射说明。检索散矿相关代码时请留意命名差异：界面控件与配置文件中使用 `ScatterOreNode`，而 Lua 查询函数中使用 `LooseOre`。
 
-- **只需在地图脚本中读取开关？** 无需重新编译菜单。插件底层仍完整保留了对应的规则槽位与 Lua 接口，地图脚本直接用 `exIsCoronaPVEEnabled() == 1`、`exIsLooseOreEnable() == 1` 判断即可（注意 Lua 4 中数字 `0` 仍为真值，必须显式比较 `== 1`）。
+- **只需在地图脚本中读取开关？** 无需重新编译菜单。插件底层仍完整保留了对应的规则槽位与 Lua 接口，地图脚本直接用 `exIsCoronaPVEEnabled() == 1`、`exIsLooseOreEnable() == 1` 判断即可（注意 Lua 4 中数字 `0` 仍为真值，可用 `== 1` 判断是否开启）。
 - **需要让房主在「扩展」页手动勾选？** RA3E 随包的预编译 APT 仅创建了两项收入倍率下拉框与禁超武复选框。你可以借助下方工具在现有版面上恢复其中一项或全部两项；但想让选项真正改变对局表现，还需自行补齐对应的模板替换映射或地图脚本。
 
 [rule-controls.cjs](rule-controls.cjs) 会直接从 `Additional/Data/aptui/coronauimain` 提取脚本输入，以 `CoronaGameSettingsNewPanel.createTab` 中现有的禁超武复选框为蓝本，在局域网警告层与 AI 倍率标签之间重新排布控件，同步调整复选框与文字的行坐标，并完整沿用原有的变量名、查询名、回调与寄存器约定。传入不同的模式参数，即可控制最终显示的选项组合：
@@ -37,7 +37,7 @@
 
 ### 补充界面词条
 
-按需将下列词条追加到 [mod.str](../Additional/Data/mod.str)（若只恢复其中一项，仅复制对应的三条即可）。请沿用相邻规则的英文默认键及 `?chinese_s` / `?chinese_t` 格式，保存为 UTF-8 无 BOM 并保留末尾换行：
+给恢复的选项补上相应的界面文本，可以沿用模组[已有的本地化方案](../docs/configuration.md#为模组补充游戏文本)。下面以 RA3E 的 [mod.str](../Additional/Data/mod.str) 为例，默认文字用英文，另附简繁中文译文。按需选取要显示的选项和语言，追加到文件中时保留原来的 UTF-8 无 BOM 编码和末尾换行。
 
 ```text
 RULE:CoronaPVE
@@ -132,5 +132,5 @@ foreach ($ext in 'apt', 'const', 'dat') {
 两项均关闭时，预期输出 `PvE=0 Ore=0`。测试时建议每次只切换一项，选用不含强制规则任务目标的地图，并同步检查对应的单位替换或地图脚本效果：
 
 1. **比对展开差异**：对照 `base/edit.xml` 与 `next/edit.xml`，确认改动严格限定在上述复选框与标签范围内——禁超武、两项收入倍率、版本提示、战役入口及其他菜单脚本均应保持不变。对展开文件执行 `none` 模式即可随时恢复 RA3E 默认布局。
-2. **打包预览**：补齐 `mod.str` 词条后，若走手工重建流程，将 `Additional/Data/aptui/CoronaUIMain.version` 复制到本次 `$out` 目录，与 `coronauimain.bin`、`.manifest`、`.imp`、`.relo` 放在一起，再执行 `python tools/build_preview.py --ui "$out"` 即可隔离测试（仓库内的预编译版不受影响）。使用其他工具链时，请参照[用不同的 SDK 打包](../docs/build.md#用不同的-sdk-打包)更新该组文件。
+2. **打包预览**：补齐选项文字后，若走手工重建流程，将 `Additional/Data/aptui/CoronaUIMain.version` 复制到本次 `$out` 目录，与 `coronauimain.bin`、`.manifest`、`.imp`、`.relo` 放在一起，再执行 `python tools/build_preview.py --ui "$out"` 即可隔离测试（仓库内的预编译版不受影响）。使用其他工具链时，请参照[用不同的 SDK 打包](../docs/build.md#用不同的-sdk-打包)更新该组文件。
 3. **全场景实测**：在遭遇战与联机房间中核对标签文字、行距排版、房主权限及客机刷新；使用带对应配置或脚本的地图验证开关前后的实际变化，并回归测试读档、录像回放、禁超武与收入倍率。联机对局时，务必保证各端使用版本一致的插件、界面资源与规则配置。

@@ -1,8 +1,8 @@
--- RA3E / Lua 4.0.1
+-- 红警 3 地图脚本练习 / Lua 4.0.1
 -- 供作者摘用。下面只定义局部函数，单独加载不会执行查询或注册事件。
 -- 在同一段脚本里放入所需的函数和调用示例。对象需已在地图上创建。
 
--- 可选。在地图脚本中执行一次，显示 RA3E 声明的版本。
+-- 仅用于识别 RA3E。后面的单位查询练习不依赖这个版本标识。
 -- if RA3E_VERSION and exMessageAppendToMessageArea then
 --     exMessageAppendToMessageArea("RA3E " .. RA3E_VERSION)
 -- end
@@ -70,4 +70,41 @@ end
 -- end
 -- if exMessageAppendToMessageArea then
 --     exMessageAppendToMessageArea(message or "Probe unavailable")
+-- end
+
+-- 在建筑附近查找最近的存活步兵，不用在地编里给每名步兵命名。
+-- 返回局内编号、平面距离。没有找到时返回 nil。
+local nearestInfantry = function(name, radius)
+    local anchor = GetObjectByScriptName(name)
+    if not anchor then return nil end
+    local x, y, z = ObjectGetPosition(anchor)
+    if not x then return nil end
+    local filter = CreateObjectFilter({Rule="ANY", Include="INFANTRY"})
+    if not filter then return nil end
+    local area = {X=x, Y=y, Z=z, Radius=radius, DistType="CENTER_2D"}
+    local units, count = ObjectFindObjects(anchor, area, filter)
+    if not units then return nil end
+    local nearestId, best
+    for i = 1, count do
+        local unit = units[i]
+        if ObjectIsAlive(unit) then
+            local distance = ObjectsDistance2D(anchor, unit)
+            if distance and (best == nil or distance < best) then
+                best = distance
+                nearestId = ObjectGetId(unit)
+            end
+        end
+    end
+    return nearestId, best
+end
+
+-- 在定义函数的同一段脚本里调用，留给后续地图动作按编号重新查找。
+-- Oil_Id = nearestInfantry("ProbeA", 300)
+-- 稍后执行时，先确认原来那名步兵依然存活。
+-- local unit = Oil_Id and GetObjectById(Oil_Id)
+-- if unit and ObjectIsAlive(unit) then
+--     local hp = ObjectGetCurrentHealth(unit)
+--     if hp and exMessageAppendToMessageArea then
+--         exMessageAppendToMessageArea("HP " .. hp)
+--     end
 -- end

@@ -1,17 +1,17 @@
 # 构建并接入 RA3E
 
-[项目首页](../README.md) · [不同 SDK 的打包方式](#用不同的-sdk-打包) · [配置参考](configuration.md) · [地图 Lua](lua.md)
+[项目首页](../README.md) · [给已有模组选取文件](modding.md) · [不同 SDK 的打包方式](#用不同的-sdk-打包) · [配置参考](configuration.md) · [地图 Lua](lua.md)
 
 ## 用 EALAModStudio 构建
 
-仓库已内置预编译菜单。日常修改 XML、Lua、配置或本地化词条时，直接使用 SDK 图形界面构建即可，无需安装 Python、Flash 或 APT 编辑器。
+仓库已内置预编译菜单。日常修改 XML、Lua、配置或游戏文本时，直接使用 SDK 图形界面构建即可，无需安装 Python、Flash 或 APT 编辑器。
 
 ### 第一次构建
 
 以下操作以工程目录 `Mods/RA` 为例：将仓库克隆或复制到 SDK 的该目录，并先确认能直接找到 `Mods/RA/Data/Mod.xml`，避免多套一层目录。
 
 - **SDK-X**：保留仓库原有的 `Additional/` 目录，无需调整文件位置。
-- **EA SDK v3 + [Bibber 扩展](https://bibber.eu/downloads/ra3-mod-sdk-expansion/)**：在工程副本中将 `Additional/` 改名为 `Misc/`；也可以新建 `Mods/RA/`，复制 `Data/`、`ART/`，再将 `Additional/Data/` 复制为 `Misc/Data/`，确保存在 `Mods/RA/Misc/Data/mod.str`。
+- **EA SDK v3 + [Bibber 扩展](https://bibber.eu/downloads/ra3-mod-sdk-expansion/)**：在工程副本中将 `Additional/` 改名为 `Misc/`；也可以新建 `Mods/RA/`，复制 `Data/`、`ART/`，再将 `Additional/Data/` 复制为 `Misc/Data/`，以 RA3E 为例，复制后应能找到 `Mods/RA/Misc/Data/mod.str`。
 
 打开 `EALAModStudio.exe`，选中 `RA` 并填写模组版本号（例如 `1.0`）。按下表勾选构建步骤后点击 **Build Mod**。沿用预编译菜单时，请保持「建立 AptUI」处于关闭状态。
 
@@ -33,10 +33,10 @@ SDK 默认按工程目录名与版本号组合命名产物。如果想生成 `RA
 
 | 想修改什么 | 操作方式 |
 | --- | --- |
-| 地图脚本读取的模组版本 | 在 [Scripts/RA3LuaBridge.json](../Additional/Data/Scripts/RA3LuaBridge.json) 的 `defines` 中更新 `RA3E_VERSION`（当前为 `"1.0"`）。发布时请与构建版本号保持同步（两处需分别维护）。开发其他模组时，请换成自有标识名（例如 `MYMOD_VERSION`），避免地图误判为 RA3E。 |
+| 地图脚本读取的模组版本 | 在 [RA3LuaBridge.json](../Additional/Data/Scripts/RA3LuaBridge.json) 的 `defines` 中更新 `RA3E_VERSION`。这个值与 SDK 的构建版本号分别设置。制作其他模组时，删除 `RA3E_VERSION` 以免地图误认。需要向地图提供版本号时，可以改用自己的名称，如 `MYMOD_VERSION`。 |
 | 最低日冕 DLL 兼容版本 | 在同一文件的 `defines` 中修改 `REQUIRED_CORONA_LAUNCHER_VERSION`，保留双引号与点分数字格式。`CORONA_LAUNCHER_VERSION` 由客户端动态上报，切勿自行填写。 |
-| 扩展页标题、选项与其他模组词条 | 用支持 UTF-8 的编辑器打开 [mod.str](../Additional/Data/mod.str)。例如将 `RULE:Enhance?chinese_s` 下引号里的「扩展」改成你的文案。默认英文、`?chinese_s` 简体与 `?chinese_t` 繁体需分别维护，保存为 UTF-8 无 BOM 并保留文件末尾换行。 |
-| 版本提示弹窗的正文、网址或按钮布局 | 为保证缺少客户端时依然能正常显示，这些内容直接内置在菜单资源中，需要修改时再参考[菜单编辑指南](../UI/README.md)。 |
+| 扩展页和 Lua 报错栏的文字 | 在 [mod.str](../Additional/Data/mod.str) 中修改对应文本。例如，简体中文的「扩展」在 `RULE:Enhance?chinese_s` 下。按需修改其他语言，保存时沿用原文件的 UTF-8 无 BOM 编码和末尾换行。[如何添加译文](configuration.md#为模组补充游戏文本) |
+| 启动提示的正文、网址或按钮布局 | RA3E 将这些内容放在[菜单资源](../UI/README.md#修改启动提示的中文)中，改动后需重编相应界面。 |
 
 改完后沿用上表选项重新点击 **Build Mod** 即可。如果只改动了额外文件，且上次完整构建的暂存目录仍在，也可以仅执行「打包」一行（不要清理暂存目录，SDK-X 下拉框选「不建立数据」）。若删除或重命名过文件，建议先清理暂存再完整构建，以免把旧文件一并打进新包。
 
@@ -66,7 +66,7 @@ python tools/build_preview.py --sdk 'D:\Modding\RA3-MODSDK-X'
 | --- | --- |
 | [Data/Mod.xml](../Data/Mod.xml)、`Data/` 下引用与 `ART/` | 生成 `Data/mod`、`mod_l`、`mod_m` 三档细节流；编译日志见 `01-main.log`，依赖解析见 `main-resolve.log`。 |
 | [Data/additionalmaps/MapMetaData_Mod.xml](../Data/additionalmaps/MapMetaData_Mod.xml) | 生成 `Data/additionalmaps/MapMetaData_Mod` 流，涵盖镜头、对战规则与画质设置；排查看 `02-maps.log` 与 `maps-resolve.log`。 |
-| [Additional/Data](../Additional/Data) | 直接打包进 BIG 的 `Data/`，包含 Lua 脚本、两份 JSON 配置、增量词表、预编译 APT、启动提示字体及其许可文件；改动 APT 编辑源后需另行重建对应界面流。 |
+| [Additional/Data](../Additional/Data) | 直接打包进 BIG 的 `Data/`，包含 Lua 脚本、两份 JSON 配置、新增游戏文本 `mod.str`、预编译 APT、启动提示字体及其许可文件；改动 APT 编辑源后需另行重建对应界面流。 |
 | [UI](../UI/README.md) | 界面编辑源；默认构建直接沿用 `Additional/` 下的预编译资源，编辑源本身不进入 BIG。 |
 | `docs/` 与 `tools/` | 文档与辅助工具，不进入 BIG。 |
 
@@ -76,7 +76,7 @@ python tools/build_preview.py --sdk 'D:\Modding\RA3-MODSDK-X'
 
 RA3E 将源码分为三层：`Data/` 与 `ART/` 存放待编译的 XML 与美术资源，[Additional/](../Additional/) 存放直接装入 BIG 的运行文件，[UI/](../UI/README.md) 单独保存菜单编辑源。沿用预编译菜单时，不需要 Flash、SWF 转换器或 AptUI 编译步骤。
 
-切换到其他 SDK 时，核心原则只有一个：把 `Additional/` 中的文件放入该 SDK 对应的额外文件目录，确保打包后在 BIG 内的路径仍从 `Data/` 开始（例如 `Additional/Data/mod.str` 与 `Misc/Data/mod.str` 打包后都对应 `Data/mod.str`）。如需合入已有模组，请先手动合并同名的配置、词条、脚本与菜单入口。
+切换到其他 SDK 时，核心原则只有一个：把 `Additional/` 中的文件放入该 SDK 对应的额外文件目录，确保打包后在 BIG 内的路径仍从 `Data/` 开始（例如 `Additional/Data/mod.str` 与 `Misc/Data/mod.str` 打包后都对应 `Data/mod.str`）。如需合入已有模组，遇到同名文件时，只合入需要的配置、文本、脚本和菜单逻辑。
 
 | 工具链 | 额外文件目录 | 打包机制与注意点 |
 | --- | --- | --- |
@@ -132,16 +132,16 @@ RA3E 以原版 1.12 为基线，动手前请先在 SDK 的 `SageXml` 中查阅�
 
 ## 上线前的启动端联调
 
-1. **配置启动入口**：在支持 RA3E 的客户端中登记本地测试包，确保能正确加载对应的游戏版本、BIG 与插件。以红警 3 战网 Desktop 的普通模组为例，发行方需在模组清单中显式声明 `Lyi.dll`，客户端才会以 RA3LuaBridge 方式启动（SDK 构建不会自动写入这项依赖）。直接用原版加载器打开预览包只能验证「缺少客户端」提示，无法测试扩展功能。
-2. **核对模组配置**：客户端会按自身上报的日冕 DLL 兼容版本下发配套组件。模组端在 [RA3LuaBridge.json](../Additional/Data/Scripts/RA3LuaBridge.json) 中声明所需的最低兼容版本；需要 EnhancerCorona 时，将顶层 `loadEnhancerCorona` 设为 `true`，再在 [enhancer/config.json](../Additional/Data/enhancer/config.json) 中开启对应玩法规则。
-3. **保留版本检查**：主菜单会自动比对 `REQUIRED_CORONA_LAUNCHER_VERSION` 与客户端上报的 `CORONA_LAUNCHER_VERSION`。复用菜单时请一并保留[入口、版本选择文件与提示层](../UI/README.md#版本检查怎样接入)，无需作者手动逐个检测 DLL；向玩家排障时，请务必索要弹窗右下角整行信息。
-4. **实机验证玩法**：进入遭遇战确认两项收入倍率与禁超武选项正常生效，再运行[入门地图动作](lua.md)核实脚本执行环境。
+打包完成后，在支持引擎扩展的客户端中登记本地测试包。以红警 3 战网 Desktop 为例，普通模组在发行清单中声明 `Lyi.dll` 后，客户端会在启动时加载 RA3LuaBridge。
+
+沿用 RA3E 菜单时，在 [RA3LuaBridge.json](../Additional/Data/Scripts/RA3LuaBridge.json) 中填写最低兼容版本，[启动提示](../UI/README.md#版本检查怎样接入)会自动检查客户端上报的版本。需要 EnhancerCorona 时，把 `loadEnhancerCorona` 设为 `true`，再用 [enhancer/config.json](../Additional/Data/enhancer/config.json) 选择功能。
+
+测试 RA3E 时，可以先试试遭遇战里的收入倍率和禁用超级武器，再用一张地图[显示第一条消息](lua.md#在地图中显示第一条消息)。
 
 ## 将能力接入你自己的模组
 
-动手前先备份原工程，再按需合并配置与同名脚本。推荐先跑通单条地图脚本，再逐步接入扩展界面与对局规则。
+按[接入指南](modding.md)选取需要的文件，合入现有工程。只用 RA3LuaBridge 修复武器判定时，检查 BIG 中的 `Data/Scripts/RA3LuaBridge.json`。要让多座建筑同时生产，再核对 `loadEnhancerCorona`、`Data/enhancer/config.json` 中的建筑名单和[局内生产栏](modding.md#生产与建筑)。
 
-- **地图 Lua**：检查宿主插件配置并开启地图隔离环境。地图脚本与对象脚本拥有各自独立的全局作用域，初始化顺序与示例见 [Lua 入门](lua.md)。
-- **扩展规则**：改动时需同步核对四处——DLL 配置版本、APT 控件及查询名、本地化词条，以及实际替换用到的对象模板。如需重新放出日冕 PvE 或散矿选项，详见[扩展页维护指南](../tools/RULE-CONTROLS.md)。
-- **本地化增补**：RA3E 通过 [mod.str](../Additional/Data/mod.str) 增量补充新词条，不携带覆盖原版的 `gamestrings.csf`。当前共 18 个键（11 个通用数值键 + 7 个文字键），文字键以英文为默认值并附带简繁后缀。需要注意，UTF-8 解码与按语言选词分属两个环节，缺少选词支持时会自动回退到英文；为了让玩家在缺少客户端时也能看懂启动指引，双语提示文本直接保存在菜单 APT 中，原版战役入口则保持游戏默认流程。
-- **核对发布清单**：打包发布前，检查 `.skudef` 挂载的所有 BIG，确认最新的 JSON 配置、增量词表、APT 四件套与入口选择文件齐全，并避免把调试地图、示例脚本、自有 SDK 副本或临时缓存打入玩家包。如果面向其他启动客户端分发，还需单独验证组件下发、版本上报与错误提示链路。
+如果模组依赖 RA3LuaBridge 或 EnhancerCorona，强烈建议在主菜单[检查客户端上报的兼容版本](../UI/README.md#版本检查怎样接入)。未检测到客户端或版本过低时，阻止玩家进入对局，并提示从哪个客户端启动或如何更新。可以沿用 RA3E 的提示框，也可以在自己的菜单里实现。
+
+发布前，按 `.skudef` 的加载顺序核对各个 BIG，避免旧包覆盖新配置。地图练习、Flash 工程、SDK 与临时缓存都不用发给玩家。
