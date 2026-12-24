@@ -6,9 +6,9 @@
 -- 复制  单行取「例」后面的代码，多行示例去掉行首的注释标记。示例彼此独立，
 --       id、spec、imageData 等参数须按所在章节准备。不要依次执行整份手册。
 --
--- 入门  先读 docs/lua.md。已有 RA3E 源码的作者，可保留两份 JSON 及预编译界面。
---       从支持相应日冕组件的客户端启动。RA3LuaBridge.json 的 loadEnhancerCorona 要为真，
---       隔离地图脚本还需 isolatedLuaStateForMapScript 为真。插件还要读到 Data/enhancer/config.json。
+-- 地图  在支持地图 Lua 的模组中，用地编动作调用相应的 ex 函数。入门见 ../lua.md。
+-- 模组  在 RA3LuaBridge.json 中启用 loadEnhancerCorona，用 Data/enhancer/config.json 配置功能。
+--       要向地图作者开放 Lua，启用 isolatedLuaStateForMapScript。接入指南见 ../modding.md。
 --       ex 函数在对象脚本和隔离地图环境注册，动画脚本不在此列。两个环境的全局变量不共享。
 --       计分板、弹窗、自定义按钮等需配套的 enhancerApt 已加载。注册并不等于画面上已可操作。
 --
@@ -315,7 +315,7 @@
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -- §01  第一条消息、日志和局内规则
 
--- 在地图编辑器脚本中新建 Lua 地图动作，等进入对局、界面可用后运行。使用 LuaBridge 标记举例
+-- 在地图编辑器脚本中新建 Lua 地图动作，等进入对局、界面可用后运行。使用 RA3LuaBridge 标记举例
 -- #!ra3luabridge if exMessageAppendToMessageArea then exMessageAppendToMessageArea("Enhancer ready") end
 --
 -- 测试隐藏规则时，先区分局内值和最终效果。RA3E 预编译界面隐藏了两项开关，
@@ -324,7 +324,7 @@
 
 -- §01.01  把文字追加到左下方消息区
 --   exMessageAppendToMessageArea(msg·串)  →  0
---   参数是要显示的字符串。要显示词条，可先用 LuaBridge 的 TextTranslate 取译文。
+--   参数是要显示的字符串。要显示词条，可先用 RA3LuaBridge 的 TextTranslate 取译文。
 --   例  exMessageAppendToMessageArea("Reinforcements ready")
 
 -- §01.02  把测试消息写入插件日志
@@ -447,7 +447,7 @@
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -- §04  单位状态、视野与冷却
 
--- 先用 LuaBridge 函数取得地编对象的本局数字编号。示例用地编名称 ProbeA。
+-- 先用 RA3LuaBridge 函数取得地编对象的本局数字编号。示例用地编名称 ProbeA。
 -- local unit = GetObjectByScriptName("ProbeA")
 -- if unit and ObjectIsAlive(unit) then
 --     local id = ObjectGetId(unit)
@@ -561,7 +561,7 @@
 --   exAttributeModifierCreate(values·表, stackLimit·整)  →  资源名，失败返回 nil、错误串
 --   仅创建定义。stackLimit 为正整数，属性名按引擎枚举大写填写，无法识别的键被忽略。
 --   数值直接传给引擎，各属性单位分别核实。不要写成 "120%"。类别为 NONE，定义时长为 0。
---   可用 LuaBridge 的 ObjectLoadAttributeModifier(unit, key, 30) 施加给单位，先检查 key 有值。
+--   可用 RA3LuaBridge 的 ObjectLoadAttributeModifier(unit, key, 30) 施加给单位，先检查 key 有值。
 --   例  local key, err = exAttributeModifierCreate({SPEED = 1.2}, 1)
 
 

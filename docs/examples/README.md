@@ -1,14 +1,17 @@
-# Lua 函数与示例目录
+# RA3LuaBridge 与 EnhancerCorona 函数目录
 
-[第一张测试地图](../lua.md) · [入门代码](FirstMap.lua) · [常用函数速查](../lua-api.md) · [配置参考](../configuration.md)
+日冕、装甲冲击、RA3E 等模组的地图作者和模组作者都可以使用这两份手册。地图中可用的函数取决于模组是否开启了地图 Lua、所用组件的版本和启用的功能。
+
+[在地编中使用 Lua](../lua.md) · [搜索与追踪单位](../lua.md#查找附近的单位) · [模组接入](../modding.md#让脚本找到并操作单位) · [入门代码](FirstMap.lua) · [常用函数速查](../lua-api.md) · [配置参考](../configuration.md)
 
 | 你想实现什么 | 优先查阅 |
 | --- | --- |
-| 识别模组和版本，按需启用地图功能 | [读取 `RA3E_VERSION`](../lua.md#在地图里识别-ra3e) |
+| 查找地图脚本报错的原因 | [用自定义文字显示调用栈](map-errors.md) |
+| 让一张地图适配多个模组 | [识别模组和判断函数是否可用](../lua.md#识别模组和判断函数是否可用) |
 | 查找对象、筛选附近单位、读写武器状态、制作自定义存档 | [RA3LuaBridge · Examples.lua](Examples.lua) |
 | 查询房间规则、推送局内消息、控制镜头、搭建自定义界面、响应事件 | [EnhancerCorona · EnhancerCorona.lua](EnhancerCorona.lua) |
 
-点击下方主题或函数名即可直达对应示例行，下载到本地后也可以直接用编辑器按函数全名检索。两份手册仅作查阅参考，默认不会打包进 BIG；全部示例遵循 Lua 4.0.1 语法，建议先在离线测试地图中单独验证。实际可用性取决于客户端提供的 DLL 注册范围、配置版本号以及配套界面资源。
+点击下方的函数名可直接跳到示例。下载后也可以用编辑器搜索函数名。两份手册采用 Lua 4.0.1 语法，挑出需要的例子放进自己的脚本即可。
 
 ## RA3LuaBridge
 
@@ -97,15 +100,15 @@
 
 ## 地编百科延伸阅读
 
-[地编百科](https://www.yuque.com/muzeqaq/ra3mapwiki)汇聚了跨越多个历史版本的地图开发资料，阅读时注意区分三类内容：游戏原生的地编动作、DLL 注入提供的扩展接口，以及需要随地图另行导入的第三方脚本库。
+感谢日冕地图作者们编写的[地编百科](https://www.yuque.com/muzeqaq/ra3mapwiki)。从 Lua 基础语法到两套扩展接口，下面这些教程都可以配合手册阅读。用到第三方 Lua 脚本库时，请按教程把它导入地图。
 
 | 学习主题 | 推荐文章 |
 | --- | --- |
 | 第一次写地图脚本 | [地图 Lua 引言](https://www.yuque.com/muzeqaq/ra3mapwiki/qllxru0p99ilqosx) · [第一条消息](https://www.yuque.com/muzeqaq/ra3mapwiki/lx066ch0tq9h13ve) · [Lua 4.0 语法](https://www.yuque.com/muzeqaq/ra3mapwiki/sddcnchpvag2slf1) |
-| 对照两份接口手册 | [LuaBridge API](https://www.yuque.com/muzeqaq/ra3mapwiki/rg4gm1ibq054y6o4) · [EnhancerCorona API](https://www.yuque.com/muzeqaq/ra3mapwiki/eksx1whrfix7tlno) |
+| 对照两份接口手册 | [RA3LuaBridge API](https://www.yuque.com/muzeqaq/ra3mapwiki/rg4gm1ibq054y6o4) · [EnhancerCorona API](https://www.yuque.com/muzeqaq/ra3mapwiki/eksx1whrfix7tlno) |
 | 将地编脚本改写为 Lua | [参数](https://www.yuque.com/muzeqaq/ra3mapwiki/rge16id4wsoloub8) · [条件](https://www.yuque.com/muzeqaq/ra3mapwiki/eaht4xli7pd51gzk) · [动作](https://www.yuque.com/muzeqaq/ra3mapwiki/pzle8sromsst4oh9) |
 | 查找与筛选单位 | [区域搜索](https://www.yuque.com/muzeqaq/ra3mapwiki/vp3pixg2rbomqpz9) · [注册集合名](https://www.yuque.com/muzeqaq/ra3mapwiki/nx856npyys4vtp53) · [筛选与属性修正](https://www.yuque.com/muzeqaq/ra3mapwiki/wcxnhggfsc6i51g9) |
 | 从实战示例进阶 | [打印消息](https://www.yuque.com/muzeqaq/ra3mapwiki/fi32elqqiwqeaid8) · [聊天与创建单位](https://www.yuque.com/muzeqaq/ra3mapwiki/edbts1w9gza2zaxd) · [闭包](https://www.yuque.com/muzeqaq/ra3mapwiki/ngl1yx5bxfgc81q5) |
-| 排查外部依赖与历史坑点 | [另行安装的 Lua 库](https://www.yuque.com/muzeqaq/ra3mapwiki/fto4gwvs2ynknrc8) · [社区历史问题](https://www.yuque.com/muzeqaq/ra3mapwiki/ih1z2puyfrwb0gxq) |
+| 排查外部依赖与历史坑点 | [第三方 Lua 脚本库](https://www.yuque.com/muzeqaq/ra3mapwiki/fto4gwvs2ynknrc8) · [社区历史问题](https://www.yuque.com/muzeqaq/ra3mapwiki/ih1z2puyfrwb0gxq) |
 
-例如，阅读百科中的[散矿示例章节](https://www.yuque.com/muzeqaq/ra3mapwiki/eksx1whrfix7tlno#u28894986)时，可以与上方 EnhancerCorona 第 1 节对照来看。RA3E 同样支持用 `exIsCoronaPVEEnabled()` 查询日冕 PvE 状态；两项开关均返回数字 `0` 或 `1`，判断时务必显式写成 `== 1`。如需在房间里恢复这两个勾选框，请参阅[扩展页维护指南](../../tools/RULE-CONTROLS.md)。
+例如，阅读百科中的[散矿示例章节](https://www.yuque.com/muzeqaq/ra3mapwiki/eksx1whrfix7tlno#u28894986)时，可以与上方 EnhancerCorona 第 1 节对照来看。RA3E 同样支持用 `exIsCoronaPVEEnabled()` 查询日冕 PvE 状态；两项开关均返回数字 `0` 或 `1`，可以用 `== 1` 判断是否开启。如需在房间里恢复这两个勾选框，请参阅[扩展页维护指南](../../tools/RULE-CONTROLS.md)。

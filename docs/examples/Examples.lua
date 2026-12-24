@@ -1,7 +1,7 @@
--- RA3LuaBridge  |  Examples.lua  |  RA3E · Lua 4.0.1
+-- RA3LuaBridge  |  地图与模组脚本示例  |  Lua 4.0.1
 -- 沿用最初的 Examples.lua（2026-07-03 版）的 0–49 号主题和示例顺序。
 -- 以原手册中的用法为主，按 RA3LuaInterop 6559876 核对。第 11 节写回矩阵是社区补充。
--- 教程见 ../lua.md，入门练习见 FirstMap.lua，ex 开头的扩展另见 EnhancerCorona.lua。
+-- 在支持地图 Lua 的模组中，可从 ../lua.md 和 FirstMap.lua 开始。ex 开头的接口另见 EnhancerCorona.lua。
 -- 地编百科参考 https://www.yuque.com/muzeqaq/ra3mapwiki/rg4gm1ibq054y6o4
 --
 -- 怎么查   搜函数名或中文主题。正文编号用双层方括号，例如第 20 节搜两个左方括号再接 20。
@@ -434,7 +434,7 @@ end
 -- 通用    ObjectsIsSame
 do
   -- 检测两个单位的 table 是否是同一个单位
-  -- 在启用了 LuaBridge 的新选项之后，每次 Lua 事件被调用时，self 都是一个全新的 table
+  -- 在启用了 RA3LuaBridge 的新选项之后，每次 Lua 事件被调用时，self 都是一个全新的 table
   -- 因此无法再使用 self == other 来判断两个单位是否是同一个单位了
   -- 但是，可以使用下面这个函数来判断
   -- 内部比较编号。无效参数可能都解析成 0，因此先检查两个对象。
@@ -994,7 +994,7 @@ do
     tinsert(coords, 300)
     tinsert(coords, 450)
     tinsert(data, coords)
-    return 1                          -- 此回调用 LuaBridge 转为布尔，返回 0 或 nil 会阻止保存
+    return 1                          -- 此回调用 RA3LuaBridge 转为布尔，返回 0 或 nil 会阻止保存
   end
 
   -- 在读档数据就绪后单独执行。新开局或旧版存档里字段可能不存在。
@@ -1220,7 +1220,7 @@ do
   -- SidewaysDrift2Min : number, 抛射体在贝塞尔曲线 P2 控制点的左右漂移最小值
   -- SidewaysDrift2Max : number, 抛射体在贝塞尔曲线 P2 控制点的左右漂移最大值
   -- 注意：抛射体必须在 XML 内定义有非零 SidewaysDrift，否则左右漂移修改将不会生效。
-  -- 目前暂时仅支持修改左右漂移参数，未来可以增加更多可修改的参数以及功能。
+  -- RegisterBezierModification 只调整抛射体的左右漂移。
   RegisterBezierModification({
       GameObject = "CelestialAttackerAircraftFireProjectile",
       SidewaysDriftMin = -10,

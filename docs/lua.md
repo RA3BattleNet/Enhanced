@@ -1,73 +1,108 @@
-# 在 RA3E 中试写 Lua
+# 在地图编辑器中使用 Lua
 
-本指南带你用一张离线测试地图快速上手：先在左下角弹出第一条提示消息，再动态读取两名单位的坐标、生命值与平面距离。全部示例均采用 **Lua 4.0.1** 语法，只有在地图脚本主动调用时才会运行；[FirstMap.lua](examples/FirstMap.lua) 收录了本页的练习代码，默认不会随对局加载。
+打开一张已有的红警 3 地图，就可以在原来的地编脚本中加入 Lua 动作。本文以 RA3E 为例，使用日冕、装甲冲击或其他支持地图 Lua 的模组时，也可以照着练习。
 
-[函数目录](examples/README.md) · [LuaBridge 示例](examples/Examples.lua) · [Enhancer 手册](examples/EnhancerCorona.lua) · [常用扩展速查](lua-api.md) · [配置参考](configuration.md)
+先让脚本在屏幕上显示一条消息，再试着找出离油井最近的步兵。即使他后来走远了，脚本也能凭编号找到他。
+
+[查找附近的单位](#查找附近的单位) · [只用 RA3LuaBridge 试跑](#只用-ra3luabridge-试跑) · [练习代码](examples/FirstMap.lua) · [常用函数速查](lua-api.md) · [完整目录](examples/README.md) · [查看脚本错误](#在游戏里看脚本错误)
 
 ## 在地图中显示第一条消息
 
-1. **用支持 RA3E 的客户端启动模组**：当前配置需要 RA3LuaBridge 提供桥接环境，而下文用到的左下角消息框来自 EnhancerCorona。仅用原版加载器打开 `.skudef`，或只把 JSON 打进 BIG，都不会自动启用这些接口。
-2. **准备测试脚本**：在地图编辑器中复制一张小型地图，新建一条「仅触发一次」的脚本，将条件设为开局数秒后（留出时间等待游戏界面初始化完成）。
-3. **粘贴测试指令**：添加动作 **Scripting / Debug / Display message and pause**，将下面整行原样粘贴进消息参数，务必保留开头的 `#!ra3luabridge` 以及紧随其后的空格：
+1. 在地图编辑器里打开测试地图，新建一条只触发一次的脚本，设为开局几秒后执行。
+2. 添加动作 **Scripting / Debug / Display message and pause**，把下面整行粘贴到消息框里。开头的 `#!ra3luabridge` 和后面的空格也要保留。
+3. 保存地图，按平时的方式启动支持这些接口的模组，载入这张地图。
 
 ```text
-#!ra3luabridge if exMessageAppendToMessageArea then exMessageAppendToMessageArea("RA3E Lua OK") end
+#!ra3luabridge if exMessageAppendToMessageArea then exMessageAppendToMessageArea("Lua OK") end
 ```
 
-进局触发后，屏幕左下角应显示一次 `RA3E Lua OK`。桥接生效时，该动作会把前缀之后的内容交给独立的地图 Lua 环境执行（普通的调试字符串输出动作不会走这个入口）。如果画面直接弹出了代码原文或游戏被暂停，请优先检查动作类型、前缀拼写与桥接是否加载；如果既没报错也没出消息，则检查脚本条件是否触发，以及 EnhancerCorona 是否正常加载。
+屏幕左下角会出现 `Lua OK`。RA3LuaBridge 负责执行脚本，EnhancerCorona 负责显示消息。如果游戏暂停并弹出整行代码，检查动作名称、开头的前缀和模组是否已启用地图 Lua。只使用 RA3LuaBridge 时，可以[直接试试移动单位](#只用-ra3luabridge-试跑)。
 
-## 在地图里识别 RA3E
+## 查找附近的单位
 
-RA3E 在 [LuaBridge 配置](../Additional/Data/Scripts/RA3LuaBridge.json)的 `defines` 中声明了模组版本，地图脚本可直接读取全局变量 `RA3E_VERSION`。将上一条动作的消息参数替换为下面这行，当前版本会输出 `RA3E 1.0`：
+原版可以在单位创建、开火或切换状态时执行脚本，也可以向附近单位广播事件。如果想从一群单位里选出距离最近的那一个，RA3LuaBridge 可以先把候选单位交给脚本，再由你决定选谁。
+
+在离线测试地图上，将一座油井命名为 `ProbeA`，在它附近放两名步兵，步兵无需命名。按[第一条消息](#在地图中显示第一条消息)的方式依次添加四个动作，每段各占一个动作。第一条取得油井位置，第二条找到周围 300 范围内的步兵，第三条比较距离，第四条在左下角显示最近一名步兵的编号。
 
 ```text
-#!ra3luabridge if RA3E_VERSION and exMessageAppendToMessageArea then exMessageAppendToMessageArea("RA3E " .. RA3E_VERSION) end
+#!ra3luabridge Oil_Probe=GetObjectByScriptName("ProbeA") Oil_Area=nil if Oil_Probe then local x,y,z=ObjectGetPosition(Oil_Probe) if x then Oil_Area={X=x,Y=y,Z=z,Radius=300,DistType="CENTER_2D"} end end
 ```
 
-如果地图需要同时兼容多个模组，可以用 `if RA3E_VERSION then` 检测是否运行在 RA3E 环境下；若只需精准匹配 1.0 版，则写 `if RA3E_VERSION == "1.0" then`。注意该版本号为字符串，且调用任何扩展函数前仍应单独判空检查函数是否存在。
+```text
+#!ra3luabridge Oil_List=nil local f=CreateObjectFilter({Rule="ANY",Include="INFANTRY"}) if Oil_Area and f then Oil_List,Oil_Count=ObjectFindObjects(Oil_Probe,Oil_Area,f) end
+```
+
+```text
+#!ra3luabridge Oil_Id=nil local d for i=1,(Oil_List and Oil_Count or 0) do local u=Oil_List[i] local r=ObjectsDistance2D(Oil_Probe,u) if r and ObjectIsAlive(u) and (d==nil or r<d) then d=r Oil_Id=ObjectGetId(u) end end
+```
+
+```text
+#!ra3luabridge if exMessageAppendToMessageArea then exMessageAppendToMessageArea(Oil_Id and "Nearest ID "..Oil_Id or "No infantry found") end
+```
+
+搜索结果按对象编号排列，第一项未必离油井最近。这里逐个比较平面距离，并把选中单位的编号留在地图全局变量 `Oil_Id` 中。让这名步兵走远，几秒后**只执行下面这条新动作**，观察原来那名步兵与油井的距离。它即使已经离开搜索范围，仍可以用编号找到。
+
+```text
+#!ra3luabridge local u=Oil_Id and GetObjectById(Oil_Id) local say=exMessageAppendToMessageArea if say then say(u and ObjectIsAlive(u) and Oil_Probe and tostring(ObjectsDistance2D(Oil_Probe,u)) or "Unit gone") end
+```
+
+需要逐行阅读或改写时，可查看 [FirstMap.lua](examples/FirstMap.lua) 末尾的完整函数。把 `Include="INFANTRY"` 改为 `Include="VEHICLE"` 就能改查载具。若要找敌军，请用己方对象作参照并加上 `Relationship="ENEMIES"`，中立油井的敌我关系与玩家不同。
+
+### 从附近单位到全图
+
+- **知道要找谁**　用 [GetObjectByScriptName](examples/Examples.lua#L455) 查地图预先命名的单位。临时生产的单位可以先记下 `ObjectGetId`，需要时再用 `GetObjectById` 查找。
+- **想找一类目标**　调用 [ObjectFindObjects](examples/Examples.lua#L269) 时将第二个参数改为 `nil`，例如 `ObjectFindObjects(a, nil, filter)`，即可对全图对象使用同一套条件。频繁搜索请尽量限定范围。
+- **要统计一方兵力**　用 `CopyPlayerRegisteredObjectSet(a, "UNITS")` 取出对象 `a` 所属玩家的单位列表和数量。查全场矿车可用 `CopyGlobalRegisteredObjectSet("GLOBAL_HARVESTERS")`。更多集合见[示例](examples/Examples.lua#L667)。
 
 ## 按脚本名查找单位并测距
 
-在地图上找两名开局即存在的普通地面单位，把它们的地编脚本名分别设为 `ProbeA` 和 `ProbeB`，然后将上一步的消息参数替换为下面这行：
+给油井旁的一名步兵起名 `ProbeB`，油井仍叫 `ProbeA`。这次只测这两个对象的距离。先用一条动作找到油井。
 
 ```text
 #!ra3luabridge if GetObjectByScriptName and exMessageAppendToMessageArea then local a, err = GetObjectByScriptName("ProbeA") exMessageAppendToMessageArea(a and "Found ProbeA" or err) end
 ```
 
-正常运行会输出 `Found ProbeA`；若故意改成不存在的名字，则会打印对应的查找错误。确认两个单位都能顺利查到后，就可以试试平面距离查询：
+看到 `Found ProbeA` 后，再添加一条动作。
 
 ```text
 #!ra3luabridge local find = GetObjectByScriptName local say = exMessageAppendToMessageArea if find and say and ObjectsDistance2D then local a,b = find("ProbeA"),find("ProbeB") if a and b then say(tostring(ObjectsDistance2D(a,b))) end end
 ```
 
-两个单位都解析成功时，消息区会打印它们之间的 XY 平面直线距离。**提醒**：地图编辑器的文本输入框存在长度限制，保存地图后最好重新打开该动作，确认末尾代码没有被截断。
+屏幕左下角会显示步兵到油井的平面距离。[FirstMap.lua](examples/FirstMap.lua) 把这些操作写成了可复用的函数。地编会分开执行每条动作，局部函数和调用它的代码要放在同一条里。
 
-[FirstMap.lua](examples/FirstMap.lua) 将上述逻辑拆成了三个局部函数，并在文件末尾附带了一段注释掉的调用示例。实际复用时，请把需要的函数与调用代码放进**同一个 Lua 代码块**——每条地编动作都独立执行，局部变量无法跨动作共享。
+想查对象编号、所属玩家和当前位置，可以随时翻看[常用函数速查](lua-api.md)。
 
-| 常用接口 | 成功返回值 | 常见注意点 |
-| --- | --- | --- |
-| `GetObjectByScriptName(name)` | 对象表 | 单位尚未创建、名称拼错或已销毁时，返回 `nil, err`。 |
-| `ObjectGetId(object)`、`GetObjectById(id)` | 局内数字编号 / 对应对象表 | 编号仅在当前对局有效；跨帧重新取用时应确认单位依然存活。 |
-| `ObjectGetPosition(object)` | `x, y, z` 三个坐标分量 | 失败时返回 `nil, nil, nil, err`，错误信息在第 4 个返回值。 |
-| `ObjectGetCurrentHealth(object)`、`ObjectGetInitialHealth(object)` | 当前生命值 / 初始生命值 | 无生命模块的物体会返回 `nil, err`；注意初始值未必等于升级后的生命上限。 |
-| `ObjectsDistance2D(a, b)` | XY 平面直线距离 | 不计高度差、单位碰撞半径、地形阻挡与寻路成本。 |
-| `ObjectPlayerScriptName(object)` | 所属玩家的脚本名 | 玩家存在但未命名时可能返回空串；对象或玩家无效时仍可能返回 `nil, err`。 |
+## 查看单位的生命值
 
-上表中的对象查询接口均由 RA3LuaBridge 提供，消息输出 `exMessageAppendToMessageArea(text)` 则由 EnhancerCorona 提供。部分调试插件还提供 `PrintLine`，使用前请确认目标环境已加载对应组件。
-
-## 读取生命值并对照实测结果
-
-继续沿用同一张地图和 `ProbeA`（确保它拥有生命模块），用下面这行即可查询当前生命值与初始生命值：
+用下面这条动作查看油井的当前生命值和初始生命值。
 
 ```text
 #!ra3luabridge local a = GetObjectByScriptName("ProbeA") if a and exMessageAppendToMessageArea then local id = ObjectGetId(a) exMessageAppendToMessageArea("A HP " .. ObjectGetCurrentHealth(id) .. " / initial " .. ObjectGetInitialHealth(id)) end
 ```
 
-**参考实测**：以「无限岛」测试副本在 Retail 1.12 离线运行为例——将两座中立油井分别命名为 `ProbeA` 与 `ProbeB`，第 65 帧执行首条消息动作，第 110 帧执行测距与血量查询。画面先显示测试消息，随后输出约 `1855.4` 的平面距离以及 `A HP 1500 / initial 1500`（换用其他地图或单位时数值会随之变化）。
+油井满血时会看到 `A HP 1500 / initial 1500`。让油井受到一些伤害，再运行同一条动作，看看前后两个数字哪个会变化。
 
-建议将较长的逻辑拆分成多条动作，每次保存后顺手复查末尾是否完整。`FirstMap.lua` 已通过 Lua 4.0.1 语法校验，可放心拆段复用。
+## 只用 RA3LuaBridge 试跑
 
-## 进阶查阅路线
+已有模组可以单独[开启地图 Lua](modding.md#让脚本找到并操作单位)。在另一张测试地图中央放一名静止步兵，命名为 `ProbeA`，四周留出平坦空地。按[第一条消息](#在地图中显示第一条消息)的方式添加一次性动作，开局数秒后执行。
+
+```text
+#!ra3luabridge local u=GetObjectByScriptName("ProbeA") if u then local x,y=ObjectGetPosition(u) if x then ObjectSetPosition(u,x+100,y) end end
+```
+
+步兵应沿地图 X 轴瞬移 100 个单位。这条练习直接设置坐标，无需 EnhancerCorona 或额外的界面文件。前面练习中的查找对象、比较距离和追踪编号也只需 RA3LuaBridge，左下角的输出则用到了 EnhancerCorona。
+
+## 识别模组和判断函数是否可用
+
+RA3E 在 [RA3LuaBridge 配置](../Additional/Data/Scripts/RA3LuaBridge.json)的 `defines` 中声明了模组版本，地图脚本可直接读取全局变量 `RA3E_VERSION`。下面这条动作会在左下角显示模组版本，例如 `RA3E 1.0`。
+
+```text
+#!ra3luabridge if RA3E_VERSION and exMessageAppendToMessageArea then exMessageAppendToMessageArea("RA3E " .. RA3E_VERSION) end
+```
+
+`RA3E_VERSION` 用来识别 RA3E 及其版本。其他模组可以提供相同的 Lua 函数，却没有这个变量。如果只想知道能否显示消息，像[第一条动作](#在地图中显示第一条消息)那样写 `if exMessageAppendToMessageArea then` 即可。
+
+## 接下来可以试什么
 
 - **范围筛选与武器回调**：在 [Examples.lua](examples/Examples.lua) 中搜索 `[[8]]` 与 `[[39]]`。
 - **局内规则、自定义按钮与事件响应**：在 [EnhancerCorona.lua](examples/EnhancerCorona.lua) 中搜索 `§01`、`§15`、`§20`。
@@ -75,10 +110,9 @@ RA3E 在 [LuaBridge 配置](../Additional/Data/Scripts/RA3LuaBridge.json)的 `de
 
 ## 模组作者的三个脚本入口
 
-地图脚本与对象脚本各自运行在独立的全局环境中：在隔离地图环境下，`LANYI_LUA_PLUGIN_ISOLATED` 的值为 `1`；下文提到的 `RunRA3Lua` 仅在对象脚本环境中注册，隔离地图环境不可调用。
+**对象事件**　例如帝国兵营继承了原版的 `GenericJapanBuildingFunctions`。建成时，原版 `ScriptEvents.xml` 会通过 `OnCreated` 调用 [Scripts.lua](../Additional/Data/Scripts/Scripts.lua) 中的 `OnGenericJapanBuildingCreated(self)`。你可以从 `self` 得到这座兵营的位置，查找周围的单位。若要新建一组事件，在对象上指定 `LUAEventList`，并把新增内容合入完整的 `Additional/Data/Scripts/ScriptEvents.xml`。
 
-- **沿用现有对象事件**：例如[帝国兵营的改动](../Data/Japan/Changes.xml)直接继承了 SDK `SageXml/Japan/Structures/JapanBarracks.xml` 的 `LUAEventList`（指向 `GenericJapanBuildingFunctions`），原版 1.12 的 `LUA/ScriptEvents.xml` 会把 `OnCreated` 分派到 [Scripts.lua](../Additional/Data/Scripts/Scripts.lua) 的 `OnGenericJapanBuildingCreated(self)`。RA3E 直接复用原版事件表；若要新增自定义事件列表，需将完整事件表放入 `Additional/Data/Scripts/ScriptEvents.xml`，并保留所有仍在使用的原版事件。
-- **挂载自有逻辑脚本**：将脚本文件打进模组的 `Additional/Data/Scripts/`，再在 `Scripts.lua` 的扩展区按包内路径加载。注意 `RunRA3Lua` 既不返回模块表也不返回成功标志，调用方也无法直接访问被加载文件中的局部变量：
+**独立脚本文件**　地图和对象脚本各有自己的全局变量。想把对象脚本中的自制逻辑单独存放，可以在 `Additional/Data/Scripts/` 新建 `MyModProbe.lua`，从 `Scripts.lua` 加载其中的全局函数。
 
 ```lua
 if RunRA3Lua then
@@ -86,16 +120,16 @@ if RunRA3Lua then
 end
 ```
 
-- **接入武器事件回调**：[盟军武器](../Data/GlobalData/Weapon_Allied.xml)中的间谍伪装武器使用了 `LuaNugget_AlliedInfiltrationInfantryDisguiser`。桥接会按 [RA3LuaBridge.json](../Additional/Data/Scripts/RA3LuaBridge.json) 中配置的 `LuaNugget_` 前缀识别事件，并以完整的 `EventName` 调用对象脚本中的同名函数。回调参数 `data` 仅在当前调用期间有效，且 `data.AttackerId` 与 `data.TargetId` 均可能为 `nil`。
+**武器事件**　[间谍的伪装武器](../Data/GlobalData/Weapon_Allied.xml#L33) 使用了 `LuaNugget_AlliedInfiltrationInfantryDisguiser`。RA3LuaBridge 会根据 [RA3LuaBridge.json](../Additional/Data/Scripts/RA3LuaBridge.json) 中的 `LuaNugget_` 前缀，调用[与事件同名的函数](../Additional/Data/Scripts/Scripts.lua#L447)。在回调里可以通过 `data.AttackerId` 和 `data.TargetId` 取得使用者和目标的编号。
 
-目前 RA3E 在原版 `Scripts.lua` 主体前按条件加载了 [_ALERT.lua](../Additional/Data/Scripts/_ALERT.lua)，并在文件末尾保留了间谍回调。新增自有全局函数时请使用独特前缀，避免与 EA 原版或其他模组撞名；同时切忌把测试用的遍历查找或屏幕消息直接塞进每帧事件。
+## 在游戏里看脚本错误
 
-## 版本兼容、语法与联机同步要点
+**模组脚本**　在 RA3E 中，单位或武器脚本出错时，左上角的专用报错栏会显示帧号、错误信息和调用栈。顺着函数名、文件名和行号，可以找到出错的代码和调用它的地方。点击标题可隐藏本局提示。
 
-RA3E 在 [LuaBridge 配置](../Additional/Data/Scripts/RA3LuaBridge.json)中默认开启了 `isolatedLuaStateForMapScript` 与 `loadEnhancerCorona`，并通过 `REQUIRED_CORONA_LAUNCHER_VERSION` 要求客户端上报的日冕 DLL 兼容版本至少达到 `3.12.9701`（配套 DLL 由客户端提供，详见[主菜单版本检查](../UI/README.md#版本检查怎样接入)）。
+**地图脚本**　地图有自己的 Lua 环境。调试时可以[给测试地图加一个报错栏](examples/map-errors.md)，用地图自己的定时脚本显示和清除调用栈。这样既能看到是哪条地编脚本触发了错误，又能给聊天和任务消息留出位置。
 
-- **严格遵循 Lua 4.0.1**：可用 Lua 4.0.1 的 `luac -p docs/examples/FirstMap.lua` 做离线语法检查。切记 Lua 4 中只有 `nil` 为假，数字 `0` 同样为真；此外，旧脚本常见 `%变量名` 捕获外层局部变量的语法，直接拿 Lua 5.x 工具检查会报不兼容。
-- **源码对照位置**：上文涉及的 LuaBridge 接口注册见 RA3LuaInterop 的 `RA3LuaBridge/RA3LuaBridge.cpp`，具体实现分散在 `GameObject.cpp`、`IsolatedLuaState.cpp`、`LuaScriptEngine.cpp` 与 `LuaEventNugget.cpp`；EnhancerCorona 的消息函数注册在 `Lua/LuaExtRegistry.cpp`，由 `Lua/LuaFuncExt.h` 统一加上 `ex` 前缀。不同发布版的 DLL 可能与源码快照略有出入，请以目标客户端实测为准。
-- **守住联机同步底线**：只读查询与界面消息仅用于展示或离线调试，切勿依据本机时间、当前镜头视角、本地调试插件是否存在或消息显示结果去改变单位状态、资源或胜负逻辑。面向联机发布前，务必确保各端使用完全一致的地图、脚本与配置，并单独验证联机同步与录像回放。
+## 把脚本用在联机地图里
 
-> 本文档对照的参考修订为 RA3LuaInterop `6559876`、EnhancerCorona `c9d6395`、Desktop `549a708`。
+联机时，各台电脑都要选出同一个目标。筛选单位时可以用它们到油井的距离。每位玩家的镜头位置、界面语言和本机时间可能不同，这些信息只用来调整显示。
+
+游戏使用 Lua 4.0.1。可以用同版的 `luac -p docs/examples/FirstMap.lua` 检查语法。
